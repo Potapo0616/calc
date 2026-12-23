@@ -1,1 +1,2418 @@
 
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>電阻 · 分數 · 方程計算機</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="電阻計算機">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf3f0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101715">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23155c4a%22%2F%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2222%22%20r%3D%225%22%20fill%3D%22%23e55d34%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2270%22%20text-anchor%3D%22middle%22%20font-family%3D%22-apple-system%2Csans-serif%22%20font-size%3D%2256%22%20font-weight%3D%22700%22%20fill%3D%22%23f2f9f6%22%3E%CE%A9%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAj8klEQVR42u3d+XsUVbrA8foXrkLSS9LduI2KM3MRdB4dBxcUkpA96exJLwkEyB5CEgKEXWRRQNkUL4gioIgimVEQRHFYHXdBHUdmVARZ3FB07v3tnu7qrvWcOu9bVd0JTp7n+/jM9QKpc/qTt5ZuouCdEY40U1mt3CxtPrk6Xy+g2awm8GL8RsgXJccWP079ElQLVC58BiVPT4jSdKmgXLdceqxAehetTrEauWmR0uSqI3XomipWJeYWa1dWGalNVyupguRS1iJVHqtZlSBvBMyHz04f+JAyfNZkeE3J8CRQRpUy8zJa+DLUOGA+fJp6k+gD+LXUR2hFhteUDA9HRo1eRroJGXoWdBkVUsyBQZFR5moqE7Q7wvPhM+2jN/EsdDJ89sroSaiMariMtMTLcFJwaH2ENT58dB+JHCFQGfRj08kI82SEIhmNDQMZAQ9eRjpHRpV1GW7YRYYkQ8IRQvnwJdmHNRk+CzK8FBnBgSAjTcOCIqOCLcNwYChkSDgQPny2+Oi19VTSa3RUiZIxnSLDQ5dRYyAjPfEy3K3QU4lUHEdPCOXDx/dhmQiKhaEMn1kZXlMyPDgZ1WwZVSwZacanEvtkOBtFHCwfMxk+Ztnqw3w8GbMYMmbyZXihMgJWZKRTB4aRDMOBwZRRzpZRxpLhbCwV5O2YQSNC8RGGDY/aZMjgj40wT0bIUEYQLkONoyYRMtIwp5JISBkuhQw1DrAPH8JHbQJZ8GT4zMrwJlBGtVzCZZSzZZSxZZRKCdp9Afjw9acPhAyfWRlevAyPVRlVbBmVUjoZ9FMJGRhEhhspw6WWQcMB8OEz46PWThYwGb6EyAjYIiOdOzBslNEMkVGqkSHiCBr6COl9+PrBhxkZPrqMkKGMoBcvw8Ni0aljoZVRxZZRyZZRwZZRzpbBHBhUGc4GgmN60LKPMMZHrSUWHBnhy0JGOuZUEsOBkeFGyWgsddFkOBtKojjwPnQ4sD5qzbDg3LiG6TgwMrx0GQEDGZ6BLqPM4FRCkdEQk6HAgfThs8cHVQn7V2Jk+EzJ8OJk1LBlVLNkpIssOvinkkhtkVQsKDLKlTLcNsmI4PBMD6p9BCE+fFgfvXaEkeGDyghakeFJsoxWW2SUSjJculOJMjUOkI9Q//gwKSMEl+E1uMgAyphmuwzEwHBTWZiV4ZwSxWHOBx1HzEfYZh8sFrOYh2FNRoAto0aS4eEODFlGlRhNRiVLRhpShht8KtHJKNHLiOLo1uGA+fAlzQdehg8vw2u7jI4EyShny4AODBkHbWBICdH1G/gI9rMP+2UEbZHhQcpI17NgyqhIlowStgw/SZB2wYv34RNLnA8zMiKHhJURwaFn0a1jQZHBP5XQZbAHhgoHSEaZmymj1LQMFQ4TPnzGPmZBfQyLB5Uxy0iGzxYZXcmXUaGSAWFhSobLSIZfbrIGB8dH0IKPMMvHMHVsGWELMoIGMrxIGR6OjCqNjHTwqUTGATuVaGUAWLgaS4AytDjiPgJwHz5rPob1UrIiw4eTEfBiTiVxGdXJklFufCpR4YDIALOI4+jS4Uiij2F6H8mV4UXK8ABPJSoZlWwZFbbKKGXLKCEyXBgZIo4aiz58Wh8huI9htDAytF/dsowatoxqD2ZgxHFAB4ZCRjlbRpmtMvxsGcUkIb4RLB8AImZ9DGNnWYYhiyTJQAyMtNZI8IHhZrFo0rEwK8MxScah8uFF+vCZ8RE2xBHGyvAhZXihMqpjUWRU2SoDOjBiOMADw4Vk4ZwUkaHBoSLiNSYC9REy8DGM6cNYRsiUDBULkm968IbeiSMXNI9eOi1j5czcVXML18wn5a6aM27FzNFLpo2c33T9zAk+siE4GZViNBkVtsoADQwVDoyMKI7OGjt8BH14H8PoPsLD8DJ8GhY0GVf1hG5d1Fry2P3dz29c98ZLfR8cO/qvTz45d+rL78+f/en7Cz9f/PaXH0nkf5D/k/zLT86eIr+g74Oj6w78pWvHBv/ahbcsaPZ1BowHRkxGO1xGeRpTRtmw5tKbmvykYU2llmX42TKKJRk6HBQfNVocso9AAnyEJRZ2ywgMnzOpcN2CBS9t7fvwGKFAXv4f/+8XE5Hf+PHZU33vH53/5y0Fq+bdMHMCdWCkYwaGSoaCRVpLWe6UvJV1Y/YH//hezR9I+4O3r6y7J2dynhvDwsUaGFN0LHQyHJOKhOgJ1UYfQcqLRyWixRHW4oCwiMgIUmVcM7M2b828ZXt3HPrnR+cv/WAOBCvyBx46eWLp7u05D8++qitgSkY5SwaZE4TFyepbTleP0kT+5crae4Y3FutklLBlQAeGSkZ9EUmIX3DVsIh4mUQopxhfLKgPJg7YwBC/nIbF7+c3NG5bS+bEmR+/tdeEvjMXvyWzpGHzqt/Oqo/g0LAwJeOZ8Gg9C2XbQqOHNxRzZbgaEANDIaNIlKHEUW0wQryYEeKTMuUDLCOol3HzwqbuFzaSUfHD/15KNAtlP/z70qHPTnRtf/z3vZOAAyOGQ32FQc4mD9eNMZYhRuaHWzJBl+FHyXDqZERxTKvm+vBGfNSwfQTwPlREZBl6FjAZN8ypb332UcLi4v/+nEwWysiXJkRatqz5TXcYKaNMjFxnUM8m1PNLzqRc1sBwIVk4dSwUOLQ+quk+MCPEhyeCYuFTQCxZv4icRL7/96X+YqGMHMau948Wr56vllHOlUFuQ1bCxoY0PKgDAy+jiCrDMVHCQSGiHSFe5AhR+zAmooty7RnUyyDnEXLJSW47BwILZV9+d37py9t/P6tePzDSaCxI5K6V3JLAcewP3O4jFJQsmDKKTchwTCwkOKrYPqrZPmrYPmQiPgiRGcYmtCx88SuMonUL9n78zkBjoeyVE2/nPzwbIoN0U6Of3LLCcZBfPHxKkXJgiMEHhpPNQkzwdFRFfUCJeFFE9D4MiABYiDKumhHu2PH4pxdOD2QZYp+e/6p96zovuUSVZZTpZVjA4WfLKDaW4aTIKFQmpBMcso8qto9qkA8aEV8PoxlUKEGqiZiM6cHhcyet2L/zws8XB74MsQuXLi7fs+P6rnAag0W00mFNJejTypRihoxitowioIwYjpgPzAjx4kaIIRFY4uPOUfc3b35zfz/ekpi+kXnq8L4RsybRZJRGaopErjERF6ThuyUWLtDAkFk4eSwcEyIJ0hsEHuQI8ZohEnm7C8dCes9seuD2xe073zt8ebFQ9vzbB2+d08iSQcqZnIu4la3P0ckotlGGY0IBwVGp9QEm4mUS4SjxiUqmM0FEU/0WIoPcrybuO/v7f/8kvvFG/kfiJtOu947cOrtBz0IKODyUYwPKgiKj0EBGFIf4pkCcCM1HFdNHZ7XXAhEFFDnqrxm1sNnGmUFe+1M/XDjyz4+3/e31pXu2dzz7WO3Gh8rW3V+4el7hqnml6xaGNzw49ZnHlu7evu3N18kvO/X9BRu5kPkxYmY9VYa7sWR4Q9G2EPfx+Z+GTy6UcYAHhhPMQo1DQcRjPxGQEnrdgeFz6jcf22+LiRNff/HUkX3NW9fcu6zrhhl1ntjIrFRtglR7pOunh8cs6Wx6evWTh/eeOPO5LUqeOrT3N9OCahYRGeITceKDzA/mG2/huxUyitkyivAyClTVaXDEfFR68ES8ESLVPCK0Z6yGXdUTWvHqTosvybmfvu/74Cgx8YcFzZElxNclLpbBokJVW+Sft8xtbNq8uu/9o+QPtMj0od3PechtbXxgSDLE3A0lOZNyCBFySxJ7yz5wO2GRU58tsXBhWMRxgAYGYUFKjeBop+1OxEcl2weeCEUJqI7n1lu5ayWvIjl3lD16/zXdQbV4MAtRRuxBeDnpqo6a0jULth17zQoRcn/b/vRaiYWb8hZa5AEGuVklc4IUuWuV701MyCiEDwxRhoijgu7DLBGvTIShBAylcO38T8+fNv3dufvEW9WPL7mqKwBiwRoYahnSs07f1KqqRx/Yffxvpqfap+e+yntolkqG8kG4+umWkoULOTCcVBYTdSxUMvJJgmIv6Fvm4ROpYhKRlbChMBoxv8H00/GTF87M2fXUTbMmalh48CzSJRZt5fr3z27srp39wqbPLpwxd5x7jr/1u+46hQw/W0YxW0aRwcBwYgZGtHxRRmqtCgeTSNwHgMg0BhEtFL6VZa88Z27H93/yXtHqeXoWHuR5JBqTRVr04xdiBStnv/rxu+aOdslfnnE3QgeGC8mCIaMAIiOKo62CsjskjQ8EEcNBYsQlXmd1ybqFJt5rjTyIPLIvctWpY+GhsKgwZpHOYtFappQhdsvsKU8e2mviFPPFd+cLV8yGDAywjBgLJ5KFQ8FCgaOtwhQRiJIqziyhdcPMOnJzgf8gxU8r9+0Ub1BVB2maRRuIRVqzWCm5O12x53lyGOgnY+8evra92piFCzkwMDLyqTJEHOXRkETMKInWWc2tdds67Cd3yEuydM/26C2JbMIci3Q4i5iM0jTxcWdz6bC2KnKawPogi23a9IiWBV1GEWRgOJEDw6FjkVqbR5JwlKuU0IlUaH1oiWCUMBoxd8qhkyewZ5OV+16QZUzVy6gwZKHaASwLSYb40GJYW+WKPTuw55eD/zj+265aKgsXnAVFRgF3YNBlhCMJZP3preVWiRgrwUDp3vE/2J0l1xk39NQqD8Yci3Q9i1YEi3gl13UENh18Bet72pZH8TK0LJxIFg7awBBlxHCI4YlUUIhQlCCs/H72JOzYIPcmf5jfpGNRkWgWLBmRGktGzZr86ke4+/CDn344vCOklYEZGAAZ+WwZKhYSjuhGSD4oRMqZRBRKPFAlbDEdVY1Pr0L9rYKTF84UrpqrYME20U4z0RZbssoEgEUam4VU/vJe1POPH/59afKG5QoZRaiB4UQODIeGhU5GFEdLmbwpXCI8JR6qEpiVq7sCfe8fRY3i2S8+6QGZsMCiRcsirVlnQidDrHfHRtQpctc7h72NZYSFC8nCKbIADwyH4cCIFCLlCvIWKIikGxExHCSyErFKeLkP9565iPg7aruPvzV8xgSjI6GaaJNXlzgW7gY/6YZpwd0fvIn6+3PjF3czZBSyZeBYOHgDg7AQE7TbIRMpS7eopF2phG9l2e7tqHfUqtcvNmciXWmCzqJUzyINyKLRL8oQq1y9EPX+3JK+rSgWTiqLCToWKhl8FnEcZNnUbxqZSBmPSLT2CkieqfRu7Kk99BniUnTbm68P66hWm2Afm8yiDDsqRBZpeBbu6ONOT1PZ1iP7UZel17VW0VnUa1nQZbBZOAxYhHM1MuI4xOBEjJWAoSgreGQO/O/Ck+/F0rULOCDUoyKRLPx6Fm75cWexf+Vc+PAgvzJ3aQ+EhRPCQpaRx5ZBYZEajCRot6OFqSRdFUwJ2Mr8vqfh31597x+5eloNZE5IMU1QzyBxFmlKE3AWDaoHnb7mcnKlCV/d3B2bjM8jUBm1Ohm884hSRkowR6BvTQtDSStbCRCKLEbON7WKvN7wm5TmzauMh4TKBOuqIgEs3GoW0kOtxidWwm9bdr1zKG1yscHAcCJZOJADIzWYkxJNILsQ2YvmUqySdEomodwyp+Hjs18C9+7Emc9vndtgAMJwVLBNxFiUiJlg4aaxEBvZU3/89OfABX789RcjuupMsqjTsnAgWUgyJBwlMSJ4JektVCU6K4ZcilfN+/Zn6E9jevLwXqqGWC3mTHBZ+A1ZFLv0KR5nkX9u+use6M+X+vnHgmUz9SzUMkAsHHoWTBk5KhmBSIK4EWmq2PtorMQICkNMtK5n18PPKU3knKIDYcaEelSYZuHmsCgSH2o1bkScWaZtXsuWAWOhlcFnkapgEcchboHWB1xJKV0JCEqsta/1AXft1PcXxjzQIYFIZ4HAmJBlUE0YsnADWIjdNa+VHDxwmWte2alk4TRgUWeWRUjFQicjmySodoROBK5EayVdn06Gt62i7z3o1eiRkx9d3xmkazBlIg07KhqKDVkU6VmIXdtSeQT8IOfFtw+5ydWoLCOfPTC0LBwaFmE+i1Qdi0g1ERzSt4i8QWlN7JpLObXguPymM3D0nx9Dn30dey1dA4J7POy1mBsVKhmT+SyiFZJ/bj38KvR74LMTVzeW41ioZCBYsGREcYgrV26NRMSiEqYVVTfPqoffqix96Rno1zU4cpSJhmKrLOojkfvSxbu2Qm9Yznzxu44Q+zxCZ+EwZgEeGFKCaiMaKUrSuEoiUMBWdP1pfsuX30E/Szx1y1r2H8U7yEYlCz+PRTGPRZEhi0KJhSv+OKvtyVXQTx1/e+62GZNRLBwSC+DA0LNQy9DhYCrxQ5XIVqBcxi7uPPvjd8BblfD6JTKFZtjByCb8ABOUUSHLMMtCLLhmEfCGhWzImLmtcBYO5HkklccipWZ8SvV4IbJy8bsEpiQtEgaKVozWTc6DMy5cugj8FHHpqnlwENH8CBMsFlQTk2kmFCxc2kfgBf6HeoGfPSYbknV/J5NFrSUWqVwWURlxHFINbCh0JWahKMpfPgv4BOzbX34sWNELAQE2UWxgIs6iyBqLAqm8JT3Qlf78Y84D3VwWDublBZNFKowFDQdESQNLidpKY4JxNGo10E00mDHhRplQs3DRWNiDQ83CgWfBlqFlEccxuYi5RyolJqAw0KjdZC/rgZ9WSh6Zq//DcSAMTERYFJkbFQoWBXoW4hOtYtRpZeE0AxY6GTl0FkGTLGI4xMW7xaYUW4KCsCI39oFp8AvS0GOLwRrAIKIm3BZGRUzGRCaLaPmB1fcjLkjntNrFItWABVVGVZaYoNwLN1CJFgrbCv3GR4XjjrlNiFvZp9cYfS3NUU0BmXBbM+GqNzYRYSHWtukRxK3s9El6Fg48i1RTLIZGEyLrV2+NWxMaCkCMohE9Ez7+GvoQbMmft9Ed4EHwWBTyWBTwWOSrqstf/OIWxEOwtoCGhUPDIsRnoZPBZlGdpZEh4iiUd4SjBACFw4UC6Lr2qqMnPwLu2tYj+9MgV5TaiuwzEWUxEcdCbMuhfdDH5/84cdXkEiSLbH2mWShxKNNCcbOCWzFEk95Ysuvdw/A3HQgmExooLFggDExEWbiAJhQsSNc0lh3+x3HoG29vHXTV5ossHHaxqDFiIcuolBNiK9dvEFxJDIopLtHW7nsR/pb93fPbKBTEJifWBINFvjELZ10e6c7eplPgS6vVu5+Py8jBskjFs1DLyJQStHsxiRUYCkUMx03nlnXwD/s0PrHS2AEbBGNpLBAKEy6zJsTIfUfD4w/BP+zTsWk1h0WQziIVzyKFxkLCIW5EIViJaqi4rTelqGh5L/xjgpv+uodvYhIPBNiEjkU+gkX8QQX5H08ceBn+McH8B6abYjGew6IayiKOQ9yCemUoKKq5Ys7HyOmIG5bjp/81qmciQwPvOA1A2GhCwULs5o7w8a/+Bb9V+e/2IMUEm0UqnkWKIQs1Dql661BkMW4xHg5Pg3/XO4cQZ5aNKxCHYQxCZ8IFMTGBYSLKwql9QyS3YT3inBK5Gg3nwVmk4lmkUFlUaBOcEym7A4WCs0LJHW/e85swfxv9kK+xFKOBD0LFwqwJPQtyL+qpLyKvN3x1c57ZYHQGAbHIYrKIyOCziOMQ1zwx30gJBYrNXPKW9pzH/J1B//LZCAqGIOIm8q2YcOpMSBUvnXnuR8TSchZ2GrIYL2Uriwx9AmUjJua7zEBhcwHQ+U1r5cFPP4R/e209/Kpnit+IAg+EiwvCwASdRa6GBSltQsGWg3vh6/rrJx9cM6kkESxSMCzYOOK5SFwofC5QPUv6tqJ+BEPlw/NRFOJF1gUzkWdswsk2IVW+fA58bJAeeGGzMYtUHItMkUUKl0U5JUH+5jDcrzgUMBecmEjjH+hC/fCWl98/dn1rFZ+C2AQLQ0JnwskzIT72vq6h/OX3ED+r6MwP32TOa1ewGG/IIgvNohLKQsKh3AWYEq0VMBfDvFP8u94+hPqxT7Oe/R86hYnycZofEjQTTtFErZEJRyhHbObW9agf+/Ti3/6aXptPZZFqikWKWRZUHHkoKy5NE/XhfEx+/MEfMD+e9rPzp/OW9Cgp8EEYa2CAEAOaEMtd1PXZudOoHxhXv3aJIYssCywyUCziOKQtqOMGHiogN5RubKtGXZaSXj3+9sjOWsB44K2OAQJrQmxEe2jfh2+hFkIuRa+fUqZiUR0JwCJTwyIFwWKcQUJ0/bqtqYNZ4XHhiKE1bfMa7A+p3XRg97WNZYjZABgSkYyuJ3KYBXOunuR/4vWXsD+kdurGR3QsAKOCyqICzKLMKEG1HbHMWYEOGON+215z8O8fYnd2+V+e9U4qtqrBmgkxT13BQ33PYH2TsXFjQwWYBcVETAb11pQ6Ksr4CeKynWK1uQmwgjbUtGGFiR+Mv/jFpyk+IBpqY8tnmMiBmHAEs0lEBrkX/f4X7A/G/6nh0QejLLJSBwYLFQ4pJwcKzYptXGJd01C66+2DqP0Vt5jMD/J7QRpq5ZXSQWBMiJGzyUN927AyxJuUYROKDFlkGrBIMctiCC8hslRxL1hKOFbYYiygKVza88W350z8x3g2HXj5ptZqYw0MEzwQDBNiw5sqn3jtJTP/MZ5vz+Xf38UZFUwWGYYsxhlMiyFlY4eUchK06w9rrTip1aLKQ1eXR04T5v7DWI+/2ueZWKjXoDORAwIRYoKIFH1alV6bv37fLnNH+8DzT6ViR0WURUoiWTBw0KHkGEExKYYTGQB7MD8bWuqbny+GVy+igcixB0TUhEPxhDv0yMJvTP33TXe/d+zGKeUUE1VGJkyzGApmEcch7kIIUFjLxYkN6SN3UdenZ0+Z2PQdxw646/JxGrggdCZSA+NJrlDujqOvmzjIv399Knteh9YEnUWGxCKFa4LCYiyWhYRDswWwfaRxccbKtbHWjQ8D/7Kksk++/nLE1BAYRDYXhJrFeLma8f/dGvgE/DE2xV94/KFl/XL+qECxKKOzGFpqRgYVhwUrHDRmSqvLf7BvG/ZCjwz5vEVdJjWoQTj0IAKqZ9u5Czux5xSynGU7tzhrsoGjgsaCPyqICQqLEkSCvAtBWKGcJHftlNInD+zGfmtOfeKRuAbYugJ6E0wQyto3PIw9tk2vvXT1hCK6CQ6LcXAWQyks7kNFcIyPpt6aILIE+/hdaw25jEC9AOte2YkHEdkKoInUmqxI1Vnr9ryAux468tpNDRVcE7KMcgiLsfayiOGQdsGhypoVlRspSz5GdoRRn8Tc9+FbnroCiAaKCR4IqfRQ3r4P/oZ43vXmGyNaalQmOCxgo4LJ4j4rCarFU5QkgIvZRk4N7TgGvS8gtzk3twdZFLQmangg1CakRrQGyE0HfGZEZRiZSKlgv1lqaEIrwxoLGg4oFBqXpKCZ+8wGxF8NWtSdCBByVVn5Czvhfx1rztbHDUykoEywWLBeab+ZBHkjIhltmSOAKtsosxeJVcvnwj8N1PHEKhlEDUwDF0TURGpVpljHxkfgn+WpWNbLYDEu8SzuNZGgXTncCpqLDf2xux7+nstje1+0R4MahBS5C33slZ3g91DO3tZRpzGRYsFEXAZ3VNxrOoGzKTX6eGIS6ebq+uLDn0J/kMH+4297avMpS6g2DyJV8dgqPZi7/8O3gQdz+O8fDgsXSCZ4LMbyWNyXiFGhw0EWXJ2FqIbVeKgbU0l/yOY3oP/hkn+c/WpkWxC3OpoGlQnFLejNLQHyJYAHs/n13cxpgTHBY6F7jYvNJ1A2ArWbHDEmJVGGf7zerevh16SFi7pNa5BNUB9VVWYULOyCX432bn4sxbyJKAvsqCi2msDdHZNcrOrJYp0Oypf1wj8n1rlpFYqCbIIBQnkj2rlxFfiDSJfKFs/kmGCPiqHJGhVaHGTlqZWZ8F2LcxHLSn63Tav7/Juz0M927NuFWJSxBt1d6ON7oZ/h+Pybr//QFqaDMDQxFG5Cy2KM9QTF4jNjUMxxUaEB6UkL5tw6NZw1tz1nfgeqQ3//APiqvHbiHW84j0VBzEgD+7GEJ5D72vF3oP8p4U8+yJ7TPn5O2/jZvHpjZcxsHtVU4yzPVLO4FzAqxtiVwNyUyoxU61YYuYM54YcXvPjmGyfPn75w6SI5c2OD/q2nc6dHkWtStYZUAwqGIFIqxkmNbAl8du4r+NUPNrItJ8+d3nn0QPDBuc7yDNSouLLIngTV4g23LDVWpkU019X717y8w8SnNEz03S8/FZFr0soMsxpUIKS7UFLRwq7v8J8lNhHZqNV/3n51MJ9/+iiyjQUNhyaQFWWZXDruQDaRYeKDuKbr3rTaFg2aup5YlbQlkO0iPpxl45jnDrtZSDjG6cqwVYyq0MoFyZkZUhv29UEp8EDIlY3dsLcvmasgmxZcNkdvQuzKROHQLLtiHJoLAI2YuyZ755tvJHNPSQc+etcbzGVSAGqIgkiJ3194anIOnHg3yQsh1x+O0nFKE2oW91xZaHMCf1MqDMpAdUtbkFyBJnlPyVe8pTWIphDXoDQhNao50A8LOXd6ZEOVjsU9iWARxyGuv3wsYtc4YpiGMme3JvmcIg7kzN5WwKLGKjVQTUiPJTJntfTLQsb1NA5JvAkdDk3leC4AOgMJx1iqBgMQyidU/YZjemNyWMRwKLcgxaByy2LKx5Hx3j+nlZYAiwIThP55paJRTTUnz/XHaWVKZXJYxHFIW6DboBRI5fqYOFxVWTuPJfuCdOexA67KLIyG+4yKPtJ2VmSQy8MkL+SFI687/GNVr18B6e7EJdC2gM4lxXQKOqHl85I5kMnXIl8xxTQFBQhNwQfnJnkhgaWz4yzuTqgJYxz3AcWYgEK+ide89FxyHoKRr7LmL8+5KjMRDtgaot0r5SzPWP3n7UlbyOq+Zx3++5JjQoFDs/5SbGP1box9XFtbSF6zRH/bkT+ffJVrwgW2UIjlV3VNMJ/4SMJCiIyrqnOTLEPEIa6cvUel9hZhRL6bQw/NI1cD5CLL3Btv/PerHprrqsjEUOBrkJLe5nCWjQs+OId8uQQthFxnBJbMTv7MiOPw30vZlKSIIS/eqOaazFnN2bPbrDR+dqtUZvSdbldFBtqBoYah2rdDVY+xnaXjRjZUZfQ0jZ/ZoixLVXOsGaDGdTfcPLnSUaxmkZ/UBMpGlHC7j19p4oMcBnctfk5RDWMiQT4DIT/YvodSoZz6pvFuzjVm7NW6K8kJ3N0Bi8EDshrykPzQEBq4IJgm7oaZuKsfE2Ir9I8ZGutedCUDKRPHH124nRrUIBQsACAGgAkdDl1DiyUuZtHYyMiWr65cDvYzc1wNNBBDlCD4JtivU17/JMA3aChFjK107H35FQ6GmvgEJUQDA8QQBIiBaEKBI7bO6F4gd3CoPn9/pDuMRFFgaxADgQAPiSsi3dmPCYZ7YUYM043dmfxQNdwBQINswgoI7ZC484qBkYDYJo2b4oEdSgBSgz0gVCbuHDgmFDj0G1FkYwPpVbdAIRb/qeJdGBAxEyoWuQMogbYL9yRYTD+FchDXMISrwSyIAWtCgSO6fs4eGaAZUHQMjhCywAI5joYC2KMCnQYVi9yBniAte4imQmz39HfIAy6AaLjLlAY6CLaJ0QMzIb547b4MYVV4ucVYiA0UeONBNmEMImeAJqjWWaAPwKUfAYEPiYkASwGmIRJ3QuQM9AT+XhSwQopJVkwBJhwgNYhd1iCQOMy4kRsiZ/FVj/05kC9qaVEQB0YgRl/WINQ49AtO0Lt8BdZK0FHBHag1KEyM/jWB4OFgNTDeR04SAhqFOAhzGv50RfZllhBbc57l8qWS/MLHv671JeRSG30l62aPq+EyBKHBMToabV/yfr2xHUiZmQ2XPwgVDnHlVzK7zNEAEAxqYONQrlaxNVdCu5NZP7zqRq+9EYUcDIVfrwZDHNTQXAZi5h1gNYwn3fHrSKBsBOqGZwAiwN2w/ckShV+XBh0O/WpzDLJ033ylPuprrPtllm/Z2SsyMW9/pRRgOAzKgZeEpzTgg7Fy6uXt4H/9ehMiK8y+w7armJz+yLZLMOi3VGz7sn7lCUa7kG2rm4HSHXAEWhBZ/1kJJk9I2coG3mtvVoBKg3az/vifliCu/AqxxF3dZNtR4g4vuvz/ZAcsHNT/R5xLotEkOcWiBhGYxkHvilh3XDEw9egPLHrA6H3JHCySQPm3ppRdYdQd9sX8Kia/PwYRGOK4PR7gN1ymExK0F7cPpkmA/Tq8u4Hykg8KsIIj43Zm6D+uH2cg8lAzBuMnWPr9A1b94Evb/zgSrWrwFfpPxDHYZYLjtv7L4MhuG6zfE/5r3G2DDUZtEMdggzgGG8Qx2CCOwZLR/wMwUJA33JW0JQAAAABJRU5ErkJggg==">
+<style>
+:root {
+  --bg: #edf3f0;
+  --surface: #ffffff;
+  --surface-2: #e3ece7;
+  --key-bg: #ffffff;
+  --key-op: #d4e8df;
+  --key-fn: #f4f8f6;
+  --key-accent: #155c4a;
+  --key-accent-fg: #ffffff;
+  --key-danger: #fbe4dc;
+  --key-danger-fg: #a43b1e;
+  --text: #13352d;
+  --muted: #58756d;
+  --border: #cddbd4;
+  --caret: #e55d34;
+  --err: #b83b1e;
+  --ok: #126b4a;
+  --shadow: 0 2px 10px rgba(19, 53, 45, 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101715;
+    --surface: #18221f;
+    --surface-2: #22302c;
+    --key-bg: #1f2c28;
+    --key-op: #244038;
+    --key-fn: #1b2723;
+    --key-accent: #2f9e7e;
+    --key-accent-fg: #081c16;
+    --key-danger: #472820;
+    --key-danger-fg: #ff9d80;
+    --text: #e6f1ed;
+    --muted: #8ea9a1;
+    --border: #2c3f39;
+    --caret: #ff7e57;
+    --err: #ff8f73;
+    --ok: #5dd3a8;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 10px);
+  gap: 6px;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.brand {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-right: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pill-btn, .unit-select {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 10px;
+  height: 32px;
+  padding: 0 9px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.unit-select {
+  padding: 0 6px;
+  outline: none;
+}
+.screen {
+  flex: 1 1 auto;
+  min-height: 120px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px 8px;
+  overflow: hidden;
+}
+#editor-wrap {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  align-items: center;
+  -webkit-overflow-scrolling: touch;
+}
+#editor {
+  width: 100%;
+  font-size: 28px;
+  line-height: 1.25;
+  padding: 6px 2px;
+  cursor: text;
+}
+#editor > .seq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  row-gap: 8px;
+  column-gap: 0px;
+  min-height: 40px;
+  width: 100%;
+}
+.seq {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  min-height: 1.2em;
+  max-width: 100%;
+}
+.seq.depth-1 { font-size: 0.84em; }
+.seq.depth-2 { font-size: 0.74em; }
+.slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0.72em;
+  min-height: 1.18em;
+  padding: 1px 3px;
+  border-radius: 5px;
+  position: relative;
+}
+.slot.empty {
+  border: 1.5px dashed var(--border);
+  min-width: 0.88em;
+  min-height: 1.05em;
+  margin: 1px 2px;
+  background: rgba(127, 150, 142, 0.08);
+}
+.slot.active-slot {
+  background: rgba(229, 93, 52, 0.08);
+  border-color: var(--caret);
+}
+.slot.empty::before {
+  content: "";
+  display: inline-block;
+  width: 0.1em;
+}
+.tok {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.15;
+  white-space: nowrap;
+  position: relative;
+}
+.tok-num { font-variant-numeric: tabular-nums; }
+.tok-op { padding: 0 4px; color: var(--key-accent); font-weight: 500; }
+.tok-eq { padding: 0 6px; color: var(--caret); font-weight: 700; }
+.tok-par { padding: 0 1px; color: var(--muted); font-weight: 400; }
+.tok-var {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--caret);
+  padding: 0 1.5px;
+}
+.tok-const {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  padding: 0 1.5px;
+}
+.tok-unit {
+  font-size: 0.68em;
+  font-weight: 600;
+  color: var(--muted);
+  margin-left: 1px;
+  margin-right: 2px;
+  align-self: baseline;
+  transform: translateY(-0.08em);
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 1px 3px;
+  max-width: 100%;
+}
+.frac > .slot {
+  justify-content: center;
+  padding: 1px 5px;
+}
+.frac-bar {
+  height: 1.8px;
+  background: var(--text);
+  border-radius: 1px;
+  margin: 1px 0;
+  min-width: 1.1em;
+}
+.pow {
+  display: inline-flex;
+  align-items: flex-start;
+  vertical-align: middle;
+  margin: 0 1px;
+  max-width: 100%;
+}
+.pow-base {
+  display: inline-flex;
+  align-items: center;
+}
+.pow-exp {
+  font-size: 0.68em;
+  margin-top: -0.35em;
+  margin-left: 0.5px;
+}
+.sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 2px;
+  max-width: 100%;
+}
+.sqrt-rad {
+  display: inline-flex;
+  align-items: flex-end;
+  font-size: 1.05em;
+  line-height: 1;
+  color: var(--text);
+  padding-right: 0;
+  transform: scaleX(0.85);
+  transform-origin: right center;
+}
+.sqrt-body {
+  border-top: 1.8px solid var(--text);
+  padding: 1px 3px 0 2px;
+  margin-left: -1px;
+  display: inline-flex;
+  align-items: center;
+}
+.fn {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 1px;
+  max-width: 100%;
+}
+.fn-name {
+  font-size: 0.86em;
+  font-weight: 600;
+  color: var(--key-accent);
+  padding-right: 1px;
+}
+.fn-par {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.96em;
+}
+.caret {
+  display: inline-block;
+  width: 0;
+  height: 1.12em;
+  position: relative;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.caret::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 2.2px;
+  border-radius: 2px;
+  background: var(--caret);
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+#answer-wrap {
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+  text-align: right;
+  cursor: pointer;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#answer {
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+#answer.is-eq { color: var(--key-accent); font-size: 21px; }
+#answer.is-err { color: var(--muted); font-size: 18px; font-weight: 600; }
+#substatus {
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 16px;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+#substatus.is-err { color: var(--err); }
+#substatus.is-ok { color: var(--ok); }
+.tool-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  flex-shrink: 0;
+}
+.fn-panel {
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.tab-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.tab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  height: 26px;
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.tab-keys {
+  display: flex;
+  gap: 5px;
+}
+.tab-keys button {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 36px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--key-fn);
+  border-radius: 10px;
+}
+.math-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  flex-shrink: 0;
+}
+.numpad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  flex-shrink: 0;
+}
+button.key {
+  border: 0;
+  background: var(--key-bg);
+  color: var(--text);
+  border-radius: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: transform 0.04s ease, filter 0.04s ease;
+}
+.tool-row button.key { height: 34px; font-size: 13px; background: var(--surface); }
+.math-row button.key { height: 40px; font-size: 16px; background: var(--key-op); }
+.numpad button.key { height: 46px; font-size: 21px; }
+.numpad button.key.op { background: var(--key-op); color: var(--text); font-size: 20px; }
+.numpad button.key.danger { background: var(--key-danger); color: var(--key-danger-fg); font-size: 17px; }
+.numpad button.key.accent { background: var(--key-accent); color: var(--key-accent-fg); font-size: 22px; }
+button.key.pressed, button.key:active, .pill-btn:active {
+  transform: scale(0.95);
+  filter: brightness(0.91);
+}
+.mini-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.9;
+  font-size: 12px;
+  font-weight: 700;
+}
+.mini-frac span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+.mini-frac span:last-child { padding: 1px 3px 0; }
+.italic-var { font-family: Georgia, serif; font-style: italic; font-weight: 700; }
+.toast {
+  position: fixed;
+  left: 50%;
+  top: calc(env(safe-area-inset-top) + 46px);
+  transform: translateX(-50%) translateY(-6px);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 40;
+}
+.toast.show { opacity: 0.96; transform: translateX(-50%) translateY(0); }
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.38);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 50;
+}
+.overlay.open { display: flex; }
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 70dvh;
+  background: var(--surface);
+  border-radius: 22px 22px 0 0;
+  padding: 14px 14px calc(env(safe-area-inset-bottom) + 14px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sheet-title { font-size: 16px; font-weight: 700; margin-right: auto; }
+.hist-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.hist-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.hist-main { flex: 1 1 auto; min-width: 0; }
+.hist-expr { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.hist-ans { font-size: 16px; font-weight: 700; color: var(--text); margin-top: 2px; }
+.hist-del {
+  border: 0;
+  background: var(--key-danger);
+  color: var(--key-danger-fg);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.hist-empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 24px 0;
+}
+@media (max-height: 700px) {
+  .numpad button.key { height: 42px; font-size: 19px; }
+  .math-row button.key { height: 36px; }
+  .tab-keys button { height: 32px; }
+  .screen { min-height: 100px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">電阻 · 分數 · 方程</div>
+    <button class="pill-btn" id="angle-btn" type="button">DEG</button>
+    <select class="unit-select" id="unit-sel" aria-label="輸出單位">
+      <option value="kΩ" selected>kΩ</option>
+      <option value="Auto">Auto</option>
+      <option value="純數值">純數值</option>
+      <option value="Ω">Ω</option>
+      <option value="mΩ">mΩ</option>
+      <option value="MΩ">MΩ</option>
+      <option value="GΩ">GΩ</option>
+    </select>
+    <button class="pill-btn" id="hist-btn" type="button">歷史</button>
+  </div>
+
+  <section class="screen">
+    <div id="editor-wrap">
+      <div id="editor"></div>
+    </div>
+    <div id="answer-wrap" title="點擊複製答案">
+      <div id="answer">—</div>
+      <div id="substatus"></div>
+    </div>
+  </section>
+
+  <div class="tool-row" id="tool-row"></div>
+
+  <div class="fn-panel">
+    <div class="tab-bar" id="tab-bar"></div>
+    <div class="tab-keys" id="tab-keys"></div>
+  </div>
+
+  <div class="math-row" id="math-row"></div>
+  <div class="numpad" id="numpad"></div>
+</div>
+
+<div class="toast" id="toast">已複製</div>
+
+<div class="overlay" id="hist-overlay">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-title">計算歷史</div>
+      <button class="pill-btn" id="hist-clear" type="button">清空</button>
+      <button class="pill-btn" id="hist-close" type="button">關閉</button>
+    </div>
+    <div class="hist-list" id="hist-list"></div>
+  </div>
+</div>
+
+<script>
+/* __ENGINE_START__ */
+const SCALES = {
+  "mΩ": 1e-6,
+  "Ω": 1e-3,
+  "kΩ": 1,
+  "MΩ": 1e3,
+  "GΩ": 1e6
+};
+const UNIT_LIST = ["mΩ", "Ω", "kΩ", "MΩ", "GΩ"];
+const VALID_UNITS = ["kΩ", "Auto", "純數值", "Ω", "mΩ", "MΩ", "GΩ"];
+const FN_NAMES = ["sin", "cos", "tan", "asin", "acos", "atan", "ln", "log", "abs"];
+const SIMPLE_STR_TOKENS = new Set([
+  "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ".",
+  "+", "-", "×", "÷", "//", "=", "(", ")", "x", "π", "e",
+  "mΩ", "Ω", "kΩ", "MΩ", "GΩ"
+]);
+const BINARY_OPS = new Set(["+", "-", "×", "÷", "//", "="]);
+
+function isCompound(tok) {
+  return Boolean(tok && typeof tok === "object" && !Array.isArray(tok));
+}
+
+function slotsOf(node) {
+  if (!isCompound(node)) return [];
+  if (node.t === "frac") return ["n", "d"];
+  if (node.t === "pow") return ["b", "e"];
+  if (node.t === "sqrt") return ["b"];
+  if (node.t === "fn") return ["a"];
+  return [];
+}
+
+function sanitizeSeq(arr) {
+  if (!Array.isArray(arr)) return [];
+  const out = [];
+  for (let i = 0; i < arr.length; i++) {
+    const tok = arr[i];
+    if (typeof tok === "string") {
+      const norm = tok === "−" ? "-" : tok;
+      if (SIMPLE_STR_TOKENS.has(norm)) out.push(norm);
+    } else if (isCompound(tok)) {
+      if (tok.t === "frac" || (tok.t === undefined && Array.isArray(tok.n) && Array.isArray(tok.d))) {
+        out.push({ t: "frac", n: sanitizeSeq(tok.n), d: sanitizeSeq(tok.d) });
+      } else if (tok.t === "pow") {
+        out.push({ t: "pow", b: sanitizeSeq(tok.b), e: sanitizeSeq(tok.e) });
+      } else if (tok.t === "sqrt") {
+        out.push({ t: "sqrt", b: sanitizeSeq(tok.b) });
+      } else if (tok.t === "fn" && FN_NAMES.includes(tok.f)) {
+        out.push({ t: "fn", f: tok.f, a: sanitizeSeq(tok.a) });
+      }
+    }
+  }
+  return out;
+}
+
+function cloneSeq(s) {
+  return JSON.parse(JSON.stringify(s));
+}
+
+function countTokens(s) {
+  let c = 0;
+  for (let i = 0; i < s.length; i++) {
+    const tok = s[i];
+    if (isCompound(tok)) {
+      c += 1;
+      for (const slot of slotsOf(tok)) c += countTokens(tok[slot]);
+    } else {
+      c += 1;
+    }
+  }
+  return c;
+}
+
+function containsVar(s) {
+  for (let i = 0; i < s.length; i++) {
+    const tok = s[i];
+    if (tok === "x") return true;
+    if (isCompound(tok)) {
+      for (const slot of slotsOf(tok)) {
+        if (containsVar(tok[slot])) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function containsTrig(s) {
+  for (let i = 0; i < s.length; i++) {
+    const tok = s[i];
+    if (isCompound(tok)) {
+      if (tok.t === "fn" && (tok.f === "sin" || tok.f === "cos" || tok.f === "tan")) return true;
+      for (const slot of slotsOf(tok)) {
+        if (containsTrig(tok[slot])) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function hasEqInNested(s) {
+  for (let i = 0; i < s.length; i++) {
+    const tok = s[i];
+    if (tok === "=") return true;
+    if (isCompound(tok)) {
+      for (const slot of slotsOf(tok)) {
+        if (hasEqInNested(tok[slot])) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function canStartImplicit(tok) {
+  return tok === "(" || tok === "x" || tok === "π" || tok === "e" || isCompound(tok);
+}
+
+function parseSeq(s) {
+  if (!Array.isArray(s) || s.length === 0) {
+    throw Error("請輸入算式");
+  }
+  let p = 0;
+
+  function primary() {
+    if (p >= s.length) throw Error("算式不完整");
+    const tok = s[p++];
+
+    if (tok === "=") throw Error("等號只能放在最外層一次");
+    if (tok === "(") {
+      if (p < s.length && s[p] === ")") throw Error("括號不能為空");
+      const node = sum();
+      if (s[p++] !== ")") throw Error("缺少右括號");
+      return node;
+    }
+    if (tok === "x") return { kind: "var" };
+    if (tok === "π") return { kind: "num", v: Math.PI };
+    if (tok === "e") return { kind: "num", v: Math.E };
+
+    if (isCompound(tok)) {
+      if (tok.t === "frac") {
+        if (!tok.n.length) throw Error("分子不能為空");
+        if (!tok.d.length) throw Error("分母不能為空");
+        return { kind: "frac", n: parseSeq(tok.n), d: parseSeq(tok.d) };
+      }
+      if (tok.t === "pow") {
+        if (!tok.b.length) throw Error("底數不能為空");
+        if (!tok.e.length) throw Error("指數不能為空");
+        return { kind: "pow", b: parseSeq(tok.b), e: parseSeq(tok.e) };
+      }
+      if (tok.t === "sqrt") {
+        if (!tok.b.length) throw Error("根號內不能為空");
+        return { kind: "sqrt", b: parseSeq(tok.b) };
+      }
+      if (tok.t === "fn") {
+        if (!tok.a.length) throw Error(tok.f + " 參數不能為空");
+        return { kind: "fn", f: tok.f, a: parseSeq(tok.a) };
+      }
+      throw Error("未知符號");
+    }
+
+    if (typeof tok === "string" && /^[0-9.]$/.test(tok)) {
+      let str = tok;
+      while (p < s.length && typeof s[p] === "string" && /^[0-9.]$/.test(s[p])) {
+        str += s[p++];
+      }
+      if (!/^(?:\d+\.?\d*|\.\d+)$/.test(str)) {
+        throw Error("數字格式錯誤");
+      }
+      const v = Number(str);
+      if (!Number.isFinite(v)) throw Error("數字超出範圍");
+      return { kind: "num", v: v };
+    }
+
+    if (typeof tok === "string" && SCALES[tok] !== undefined) {
+      throw Error("單位須接在數值後面");
+    }
+    throw Error("請完成數值或運算式");
+  }
+
+  function postfix() {
+    let node = primary();
+    if (p < s.length && typeof s[p] === "string" && SCALES[s[p]] !== undefined) {
+      node = { kind: "unit", base: node, scale: SCALES[s[p++]] };
+    }
+    return node;
+  }
+
+  function unary() {
+    if (p < s.length && (s[p] === "+" || s[p] === "-")) {
+      const op = s[p++];
+      return { kind: "unary", op: op, arg: unary() };
+    }
+    return postfix();
+  }
+
+  function mul() {
+    let left = unary();
+    while (p < s.length) {
+      const tok = s[p];
+      if (tok === "×" || tok === "÷") {
+        p++;
+        const right = unary();
+        left = { kind: "bin", op: tok, l: left, r: right };
+      } else if (canStartImplicit(tok)) {
+        const right = postfix();
+        left = { kind: "bin", op: "×", l: left, r: right };
+      } else {
+        break;
+      }
+    }
+    return left;
+  }
+
+  function parallel() {
+    let left = mul();
+    while (p < s.length && s[p] === "//") {
+      p++;
+      const right = mul();
+      left = { kind: "bin", op: "//", l: left, r: right };
+    }
+    return left;
+  }
+
+  function sum() {
+    let left = parallel();
+    while (p < s.length && (s[p] === "+" || s[p] === "-")) {
+      const op = s[p++];
+      const right = parallel();
+      left = { kind: "bin", op: op, l: left, r: right };
+    }
+    return left;
+  }
+
+  const ast = sum();
+  if (p !== s.length) {
+    if (s[p] === "=") throw Error("等號只能放在最外層一次");
+    throw Error("算式缺少運算符號或括號多餘");
+  }
+  return ast;
+}
+
+function normDeg(d) {
+  let m = d % 360;
+  if (m < 0) m += 360;
+  if (Math.abs(m - 360) < 1e-12) m = 0;
+  return m;
+}
+
+function trigSin(v, angleMode) {
+  if (angleMode === "DEG") {
+    const m = normDeg(v);
+    if (Math.abs(m) < 1e-12 || Math.abs(m - 180) < 1e-12) return 0;
+    if (Math.abs(m - 90) < 1e-12) return 1;
+    if (Math.abs(m - 270) < 1e-12) return -1;
+    return Math.sin(m * Math.PI / 180);
+  }
+  const r = Math.sin(v);
+  return Math.abs(r) < 1e-15 ? 0 : r;
+}
+
+function trigCos(v, angleMode) {
+  if (angleMode === "DEG") {
+    const m = normDeg(v);
+    if (Math.abs(m) < 1e-12) return 1;
+    if (Math.abs(m - 90) < 1e-12 || Math.abs(m - 270) < 1e-12) return 0;
+    if (Math.abs(m - 180) < 1e-12) return -1;
+    return Math.cos(m * Math.PI / 180);
+  }
+  const r = Math.cos(v);
+  return Math.abs(r) < 1e-15 ? 0 : r;
+}
+
+function trigTan(v, angleMode, strict) {
+  if (angleMode === "DEG") {
+    const m = normDeg(v);
+    if (Math.abs(m - 90) < 1e-10 || Math.abs(m - 270) < 1e-10) {
+      if (strict) throw Error("tan 在此角度無定義");
+      return NaN;
+    }
+    if (Math.abs(m) < 1e-12 || Math.abs(m - 180) < 1e-12) return 0;
+    if (Math.abs(m - 45) < 1e-12 || Math.abs(m - 225) < 1e-12) return 1;
+    if (Math.abs(m - 135) < 1e-12 || Math.abs(m - 315) < 1e-12) return -1;
+    return Math.tan(m * Math.PI / 180);
+  }
+  const c = Math.cos(v);
+  if (Math.abs(c) < 1e-12) {
+    if (strict) throw Error("tan 在此弧度無定義");
+    return NaN;
+  }
+  const r = Math.tan(v);
+  return Math.abs(r) < 1e-15 ? 0 : r;
+}
+
+function safePow(b, e, strict) {
+  if (b === 0 && e < 0) {
+    if (strict) throw Error("0 不能有負次方");
+    return NaN;
+  }
+  if (b < 0 && !Number.isInteger(e)) {
+    const oddDenoms = [3, 5, 7, 9];
+    for (let i = 0; i < oddDenoms.length; i++) {
+      const q = oddDenoms[i];
+      const p = Math.round(e * q);
+      if (Math.abs(e * q - p) < 1e-12) {
+        const mag = Math.pow(-b, e);
+        return Math.abs(p) % 2 === 1 ? -mag : mag;
+      }
+    }
+    if (strict) throw Error("負數不能開偶數次方或非有理數次方");
+    return NaN;
+  }
+  const r = Math.pow(b, e);
+  if (!Number.isFinite(r)) {
+    if (strict) throw Error("次方結果超出範圍");
+    return NaN;
+  }
+  return r;
+}
+
+function evalAst(node, x, angleMode, strict) {
+  let r;
+  switch (node.kind) {
+    case "num":
+      return node.v;
+    case "var":
+      return x;
+    case "unit":
+      r = evalAst(node.base, x, angleMode, strict);
+      return Number.isNaN(r) ? NaN : r * node.scale;
+    case "unary":
+      r = evalAst(node.arg, x, angleMode, strict);
+      return Number.isNaN(r) ? NaN : (node.op === "-" ? -r : r);
+    case "frac": {
+      const d = evalAst(node.d, x, angleMode, strict);
+      if (Number.isNaN(d)) return NaN;
+      if (d === 0) {
+        if (strict) throw Error("分母不能為 0");
+        return NaN;
+      }
+      const n = evalAst(node.n, x, angleMode, strict);
+      if (Number.isNaN(n)) return NaN;
+      r = n / d;
+      break;
+    }
+    case "pow": {
+      const b = evalAst(node.b, x, angleMode, strict);
+      const e = evalAst(node.e, x, angleMode, strict);
+      if (Number.isNaN(b) || Number.isNaN(e)) return NaN;
+      r = safePow(b, e, strict);
+      break;
+    }
+    case "sqrt": {
+      const b = evalAst(node.b, x, angleMode, strict);
+      if (Number.isNaN(b)) return NaN;
+      if (b < 0) {
+        if (strict) throw Error("根號內不能為負數");
+        return NaN;
+      }
+      r = Math.sqrt(b);
+      break;
+    }
+    case "fn": {
+      const a = evalAst(node.a, x, angleMode, strict);
+      if (Number.isNaN(a)) return NaN;
+      if (node.f === "sin") r = trigSin(a, angleMode);
+      else if (node.f === "cos") r = trigCos(a, angleMode);
+      else if (node.f === "tan") r = trigTan(a, angleMode, strict);
+      else if (node.f === "asin") {
+        if (Math.abs(a) > 1 + 1e-12) {
+          if (strict) throw Error("asin 定義域為 -1 到 1");
+          return NaN;
+        }
+        const clamped = Math.max(-1, Math.min(1, a));
+        r = Math.asin(clamped) * (angleMode === "DEG" ? 180 / Math.PI : 1);
+      } else if (node.f === "acos") {
+        if (Math.abs(a) > 1 + 1e-12) {
+          if (strict) throw Error("acos 定義域為 -1 到 1");
+          return NaN;
+        }
+        const clamped = Math.max(-1, Math.min(1, a));
+        r = Math.acos(clamped) * (angleMode === "DEG" ? 180 / Math.PI : 1);
+      } else if (node.f === "atan") {
+        r = Math.atan(a) * (angleMode === "DEG" ? 180 / Math.PI : 1);
+      } else if (node.f === "ln") {
+        if (a <= 0) {
+          if (strict) throw Error("對數真數必須大於 0");
+          return NaN;
+        }
+        r = Math.log(a);
+      } else if (node.f === "log") {
+        if (a <= 0) {
+          if (strict) throw Error("對數真數必須大於 0");
+          return NaN;
+        }
+        r = Math.log10(a);
+      } else if (node.f === "abs") {
+        r = Math.abs(a);
+      } else {
+        throw Error("未知函數");
+      }
+      break;
+    }
+    case "bin": {
+      const l = evalAst(node.l, x, angleMode, strict);
+      const rv = evalAst(node.r, x, angleMode, strict);
+      if (Number.isNaN(l) || Number.isNaN(rv)) return NaN;
+      if (node.op === "+") r = l + rv;
+      else if (node.op === "-") r = l - rv;
+      else if (node.op === "×") r = l * rv;
+      else if (node.op === "÷") {
+        if (rv === 0) {
+          if (strict) throw Error("不能除以 0");
+          return NaN;
+        }
+        r = l / rv;
+      } else if (node.op === "//") {
+        if (l < 0 || rv < 0) {
+          if (strict) throw Error("並聯電阻不能為負值");
+          return NaN;
+        }
+        if (l === 0 || rv === 0) r = 0;
+        else {
+          const lo = Math.min(l, rv);
+          const hi = Math.max(l, rv);
+          r = lo / (1 + lo / hi);
+        }
+      }
+      break;
+    }
+    default:
+      throw Error("未知節點");
+  }
+  if (!Number.isFinite(r)) {
+    if (strict) throw Error("結果超出範圍");
+    return NaN;
+  }
+  return r;
+}
+
+function buildSampleGrid(hasTrig, angleMode) {
+  const pts = [0];
+  const addPair = v => { pts.push(v, -v); };
+  for (let exp = -6; exp < -1; exp += 0.25) {
+    addPair(Math.pow(10, exp));
+  }
+  for (let v = 0.05; v <= 15; v += 0.05) {
+    addPair(Number(v.toFixed(6)));
+  }
+  for (let v = 15.5; v <= 100; v += 0.5) {
+    addPair(v);
+  }
+  if (hasTrig && angleMode === "DEG") {
+    for (let v = 102; v <= 360; v += 3) {
+      addPair(v);
+    }
+  }
+  for (let exp = 2.02; exp <= 9; exp += 0.08) {
+    addPair(Math.pow(10, exp));
+  }
+  pts.sort((a, b) => a - b);
+  const uniq = [pts[0]];
+  for (let i = 1; i < pts.length; i++) {
+    if (pts[i] - uniq[uniq.length - 1] > 1e-12 * Math.max(1, Math.abs(pts[i]))) {
+      uniq.push(pts[i]);
+    }
+  }
+  return uniq;
+}
+
+function solveEquation(lhsSeq, rhsSeq, angleMode) {
+  const lhsAst = parseSeq(lhsSeq);
+  const rhsAst = parseSeq(rhsSeq);
+  const hasX = containsVar(lhsSeq) || containsVar(rhsSeq);
+
+  if (!hasX) {
+    const lv = evalAst(lhsAst, 0, angleMode, true);
+    const rv = evalAst(rhsAst, 0, angleMode, true);
+    const equal = Math.abs(lv - rv) <= 1e-9 * Math.max(1, Math.abs(lv), Math.abs(rv));
+    return { kind: "check", equal: equal, lhs: lv, rhs: rv };
+  }
+
+  function f(x) {
+    const lv = evalAst(lhsAst, x, angleMode, false);
+    const rv = evalAst(rhsAst, x, angleMode, false);
+    if (!Number.isFinite(lv) || !Number.isFinite(rv)) return NaN;
+    return lv - rv;
+  }
+
+  function verifyRoot(r) {
+    if (!Number.isFinite(r)) return false;
+    const lv = evalAst(lhsAst, r, angleMode, false);
+    const rv = evalAst(rhsAst, r, angleMode, false);
+    if (!Number.isFinite(lv) || !Number.isFinite(rv)) return false;
+    const scale = Math.max(1, Math.abs(lv), Math.abs(rv));
+    return Math.abs(lv - rv) <= 1e-6 * scale;
+  }
+
+  // Identity detection
+  const idPts = [-47.3, -13.7, -3.1, -0.73, -0.19, 0.083, 0.37, 1.29, 2.71, 5.19, 6.41, 11.3, 27.4, 83.2, 241.5];
+  let finiteCount = 0;
+  let allMatch = true;
+  for (let i = 0; i < idPts.length; i++) {
+    const lv = evalAst(lhsAst, idPts[i], angleMode, false);
+    const rv = evalAst(rhsAst, idPts[i], angleMode, false);
+    if (Number.isFinite(lv) && Number.isFinite(rv)) {
+      finiteCount++;
+      const scale = Math.max(1, Math.abs(lv), Math.abs(rv));
+      if (Math.abs(lv - rv) > 1e-9 * scale) {
+        allMatch = false;
+        break;
+      }
+    }
+  }
+  if (finiteCount >= 6 && allMatch) {
+    return { kind: "identity" };
+  }
+
+  function brentRoot(a, b, fa, fb) {
+    if (!Number.isFinite(fa) || !Number.isFinite(fb)) return NaN;
+    let c = a, fc = fa, d = b - a, e = d;
+    for (let iter = 0; iter < 80; iter++) {
+      if (Math.abs(fc) < Math.abs(fb)) {
+        a = b; b = c; c = a;
+        fa = fb; fb = fc; fc = fa;
+      }
+      const tol = 2e-14 * Math.max(1, Math.abs(b));
+      const m = 0.5 * (c - b);
+      if (Math.abs(m) <= tol || fb === 0) return b;
+
+      if (Math.abs(e) >= tol && Math.abs(fa) > Math.abs(fb)) {
+        let s = fb / fa;
+        let p, q;
+        if (a === c) {
+          p = 2 * m * s;
+          q = 1 - s;
+        } else {
+          q = fa / fc;
+          const r = fb / fc;
+          p = s * (2 * m * q * (q - r) - (b - a) * (r - 1));
+          q = (q - 1) * (r - 1) * (s - 1);
+        }
+        if (p > 0) q = -q;
+        p = Math.abs(p);
+        const min1 = 3 * m * q - Math.abs(tol * q);
+        const min2 = Math.abs(e * q);
+        if (2 * p < Math.min(min1, min2)) {
+          e = d;
+          d = p / q;
+        } else {
+          d = m; e = m;
+        }
+      } else {
+        d = m; e = m;
+      }
+      a = b; fa = fb;
+      if (Math.abs(d) > tol) b += d;
+      else b += m > 0 ? tol : -tol;
+      fb = f(b);
+      if (!Number.isFinite(fb)) {
+        // Fallback to strict midpoint check
+        const mid = 0.5 * (a + c);
+        const fmid = f(mid);
+        if (!Number.isFinite(fmid)) return NaN;
+        b = mid; fb = fmid;
+      }
+      if ((fb > 0 && fc > 0) || (fb < 0 && fc < 0)) {
+        c = a; fc = fa; d = b - a; e = d;
+      }
+    }
+    return b;
+  }
+
+  function goldenMin(a, b) {
+    const phi = 0.6180339887498949;
+    let c = b - phi * (b - a);
+    let d = a + phi * (b - a);
+    let fc = Math.abs(f(c));
+    let fd = Math.abs(f(d));
+    if (!Number.isFinite(fc) || !Number.isFinite(fd)) return NaN;
+    for (let iter = 0; iter < 60; iter++) {
+      if (fc < fd) {
+        b = d; d = c; fd = fc;
+        c = b - phi * (b - a);
+        fc = Math.abs(f(c));
+      } else {
+        a = c; c = d; fc = fd;
+        d = a + phi * (b - a);
+        fd = Math.abs(f(d));
+      }
+      if (!Number.isFinite(fc) || !Number.isFinite(fd)) return NaN;
+      if (Math.abs(b - a) <= 1e-12 * Math.max(1, Math.abs(a), Math.abs(b))) break;
+    }
+    return 0.5 * (a + b);
+  }
+
+  function snapRoot(r) {
+    if (!verifyRoot(r)) return NaN;
+    let best = r;
+    let bestErr = Math.abs(f(r));
+    const cands = [];
+    if (Math.abs(r) < 1e-9) cands.push(0);
+    const rounded = Math.round(r);
+    if (Math.abs(r - rounded) < 1e-7 * Math.max(1, Math.abs(rounded))) cands.push(rounded);
+    const sig = Number(r.toPrecision(10));
+    if (Number.isFinite(sig)) cands.push(sig);
+    for (let i = 0; i < cands.length; i++) {
+      const c = cands[i];
+      if (!verifyRoot(c)) continue;
+      const err = Math.abs(f(c));
+      if (err <= Math.max(1e-11, bestErr * 1.1)) {
+        best = c;
+        bestErr = err;
+      }
+    }
+    return Object.is(best, -0) ? 0 : best;
+  }
+
+  function isPoleJump(r, lv, rv) {
+    // Reject pathological cases like 1/(x-2) = 1/(x-2) + 1 or jump across asymptote
+    const h = Math.max(1e-7, Math.abs(r) * 1e-7);
+    const fm = f(r);
+    const f1 = f(r - h);
+    const f2 = f(r + h);
+    const scale = Math.max(1, Math.abs(lv), Math.abs(rv));
+    if (!Number.isFinite(fm)) return true;
+    if (Math.abs(fm) > 1e-7 * scale) return true;
+    if (Number.isFinite(f1) && Number.isFinite(f2)) {
+      if (Math.abs(f1 - f2) > 1e4 * scale && Math.abs(fm) > 1e-10) return true;
+    }
+    return false;
+  }
+
+  const trig = containsTrig(lhsSeq) || containsTrig(rhsSeq);
+  const grid = buildSampleGrid(trig, angleMode);
+  const vals = new Float64Array(grid.length);
+  for (let i = 0; i < grid.length; i++) {
+    vals[i] = f(grid[i]);
+  }
+
+  const rawRoots = [];
+  function tryAddRoot(r) {
+    const snapped = snapRoot(r);
+    if (!Number.isFinite(snapped)) return;
+    const lv = evalAst(lhsAst, snapped, angleMode, false);
+    const rv = evalAst(rhsAst, snapped, angleMode, false);
+    if (!Number.isFinite(lv) || !Number.isFinite(rv)) return;
+    if (isPoleJump(snapped, lv, rv)) return;
+    rawRoots.push(snapped);
+  }
+
+  for (let i = 0; i < grid.length; i++) {
+    const x0 = grid[i];
+    const y0 = vals[i];
+    if (Number.isFinite(y0)) {
+      const lv = evalAst(lhsAst, x0, angleMode, false);
+      const rv = evalAst(rhsAst, x0, angleMode, false);
+      const scale = Math.max(1, Math.abs(lv), Math.abs(rv));
+      if (Math.abs(y0) <= 1e-11 * scale) {
+        tryAddRoot(x0);
+      }
+    }
+    if (i > 0) {
+      const xa = grid[i - 1];
+      const ya = vals[i - 1];
+      if (Number.isFinite(ya) && Number.isFinite(y0)) {
+        if ((ya < 0 && y0 > 0) || (ya > 0 && y0 < 0)) {
+          const r = brentRoot(xa, x0, ya, y0);
+          if (Number.isFinite(r)) {
+            const minEnd = Math.min(Math.abs(ya), Math.abs(y0));
+            const fr = f(r);
+            if (Number.isFinite(fr) && (Math.abs(fr) <= minEnd * 0.05 || minEnd < 1e-8)) {
+              tryAddRoot(r);
+            }
+          }
+        }
+      }
+    }
+    if (i > 0 && i < grid.length - 1) {
+      const ym = vals[i - 1];
+      const yp = vals[i + 1];
+      if (Number.isFinite(ym) && Number.isFinite(y0) && Number.isFinite(yp)) {
+        const ay0 = Math.abs(y0);
+        if (ay0 <= Math.abs(ym) && ay0 <= Math.abs(yp) && ay0 < 1) {
+          const r = goldenMin(grid[i - 1], grid[i + 1]);
+          if (Number.isFinite(r)) tryAddRoot(r);
+        }
+      }
+    }
+  }
+
+  // Linear fallback if no roots found on grid
+  if (rawRoots.length === 0) {
+    const probeSets = [[0, 1, -2], [1, 2, 4], [10, 20, 40]];
+    for (let k = 0; k < probeSets.length; k++) {
+      const [x0, x1, x2] = probeSets[k];
+      const y0 = f(x0), y1 = f(x1), y2 = f(x2);
+      if (Number.isFinite(y0) && Number.isFinite(y1) && Number.isFinite(y2)) {
+        const m1 = (y1 - y0) / (x1 - x0);
+        const m2 = (y2 - y1) / (x2 - x1);
+        if (Math.abs(m1) > 1e-12 && Math.abs(m1 - m2) <= 1e-7 * Math.max(1, Math.abs(m1))) {
+          const r = x0 - y0 / m1;
+          tryAddRoot(r);
+          if (rawRoots.length > 0) break;
+        }
+      }
+    }
+  }
+
+  rawRoots.sort((a, b) => a - b);
+  const roots = [];
+  for (let i = 0; i < rawRoots.length; i++) {
+    const r = rawRoots[i];
+    if (!roots.length || Math.abs(r - roots[roots.length - 1]) > 1e-5 * Math.max(1, Math.abs(r), Math.abs(roots[roots.length - 1]))) {
+      roots.push(r);
+    }
+  }
+
+  if (roots.length === 0) {
+    return { kind: "none" };
+  }
+
+  let periodic = false;
+  let finalRoots = roots;
+  if (trig && roots.length > 4) {
+    periodic = true;
+    const periodMax = angleMode === "DEG" ? 360 : 2 * Math.PI;
+    const inPrincipal = roots.filter(r => r >= -1e-9 && r < periodMax - 1e-9);
+    const pool = inPrincipal.length > 0 ? inPrincipal : roots.slice().sort((a, b) => Math.abs(a) - Math.abs(b));
+    pool.sort((a, b) => Math.abs(a) - Math.abs(b));
+    finalRoots = pool.slice(0, 4).sort((a, b) => a - b);
+  } else if (roots.length > 6) {
+    finalRoots = roots.slice().sort((a, b) => Math.abs(a) - Math.abs(b)).slice(0, 6).sort((a, b) => a - b);
+  }
+
+  return { kind: "roots", roots: finalRoots, periodic: periodic };
+}
+
+function evaluateRoot(rootSeq, angleMode) {
+  const eqIndex = rootSeq.indexOf("=");
+  if (eqIndex !== -1) {
+    if (rootSeq.indexOf("=", eqIndex + 1) !== -1) {
+      throw Error("一次只能有一個等號");
+    }
+    const lhs = rootSeq.slice(0, eqIndex);
+    const rhs = rootSeq.slice(eqIndex + 1);
+    if (!lhs.length || !rhs.length) {
+      throw Error("等號兩邊都需要算式");
+    }
+    if (hasEqInNested(lhs) || hasEqInNested(rhs)) {
+      throw Error("等號只能放在最外層一次");
+    }
+    return { mode: "equation", ...solveEquation(lhs, rhs, angleMode) };
+  }
+  if (hasEqInNested(rootSeq)) {
+    throw Error("等號只能放在最外層一次");
+  }
+  if (containsVar(rootSeq)) {
+    parseSeq(rootSeq);
+    throw Error("含未知數 x 請加上 = 以求解");
+  }
+  const ast = parseSeq(rootSeq);
+  const value = evalAst(ast, 0, angleMode, true);
+  return { mode: "value", value: value };
+}
+
+function autoPickUnit(valInKOhm) {
+  const abs = Math.abs(valInKOhm);
+  if (abs === 0) return "kΩ";
+  if (abs < 1e-3) return "mΩ";
+  if (abs < 1) return "Ω";
+  if (abs < 1e3) return "kΩ";
+  if (abs < 1e6) return "MΩ";
+  return "GΩ";
+}
+
+function fmtNum(v) {
+  if (!Number.isFinite(v)) return "—";
+  if (Object.is(v, -0) || Math.abs(v) < 1e-13) return "0";
+  const abs = Math.abs(v);
+  if (abs >= 1e10 || (abs > 0 && abs < 1e-6)) {
+    return v.toExponential(6).replace(/\.?0+e/, "e");
+  }
+  return String(Number(v.toPrecision(10)));
+}
+
+function formatWithUnit(valInKOhm, unit) {
+  if (unit === "純數值") {
+    return { text: fmtNum(valInKOhm), num: valInKOhm, unit: "" };
+  }
+  const chosen = unit === "Auto" ? autoPickUnit(valInKOhm) : unit;
+  const converted = valInKOhm / SCALES[chosen];
+  return { text: fmtNum(converted) + " " + chosen, num: converted, unit: chosen };
+}
+
+function toFraction(v) {
+  if (!Number.isFinite(v)) return null;
+  const abs = Math.abs(v);
+  if (abs === 0 || abs > 1e6) return null;
+  if (Math.abs(v - Math.round(v)) < 1e-10) return null;
+  const sign = v < 0 ? "-" : "";
+  let x = abs;
+  let h1 = 1, h2 = 0, k1 = 0, k2 = 1;
+  for (let i = 0; i < 20; i++) {
+    const a = Math.floor(x);
+    const h = a * h1 + h2;
+    const k = a * k1 + k2;
+    if (k > 1000) break;
+    h2 = h1; h1 = h;
+    k2 = k1; k1 = k;
+    if (Math.abs(abs - h / k) < 1e-10) {
+      if (k === 1) return null;
+      return sign + h + "/" + k;
+    }
+    const rem = x - a;
+    if (rem < 1e-12) break;
+    x = 1 / rem;
+  }
+  return null;
+}
+
+function plainText(s) {
+  return s.map(tok => {
+    if (!isCompound(tok)) return tok;
+    if (tok.t === "frac") return "(" + plainText(tok.n) + ")/(" + plainText(tok.d) + ")";
+    if (tok.t === "pow") return "(" + plainText(tok.b) + ")^(" + plainText(tok.e) + ")";
+    if (tok.t === "sqrt") return "√(" + plainText(tok.b) + ")";
+    if (tok.t === "fn") return tok.f + "(" + plainText(tok.a) + ")";
+    return "";
+  }).join("");
+}
+
+// Editor cursor navigation helpers (pure state transitions)
+function getSeqAt(root, path) {
+  let s = root;
+  for (let i = 0; i < path.length; i++) {
+    const [idx, slot] = path[i];
+    s = s[idx][slot];
+  }
+  return s;
+}
+
+function moveCursor(stateObj, dir) {
+  let { root, path, pos } = stateObj;
+  path = path.slice();
+  const s = getSeqAt(root, path);
+
+  if (dir > 0) {
+    if (pos < s.length) {
+      const tok = s[pos];
+      if (isCompound(tok)) {
+        const slots = slotsOf(tok);
+        if (slots.length) {
+          path.push([pos, slots[0]]);
+          pos = 0;
+        } else {
+          pos++;
+        }
+      } else {
+        pos++;
+      }
+    } else if (path.length > 0) {
+      const [pIdx, curSlot] = path.pop();
+      const parentSeq = getSeqAt(root, path);
+      const parentNode = parentSeq[pIdx];
+      const slots = slotsOf(parentNode);
+      const sIdx = slots.indexOf(curSlot);
+      if (sIdx !== -1 && sIdx < slots.length - 1) {
+        path.push([pIdx, slots[sIdx + 1]]);
+        pos = 0;
+      } else {
+        pos = pIdx + 1;
+      }
+    }
+  } else if (dir < 0) {
+    if (pos > 0) {
+      const tok = s[pos - 1];
+      if (isCompound(tok)) {
+        const slots = slotsOf(tok);
+        if (slots.length) {
+          const lastSlot = slots[slots.length - 1];
+          path.push([pos - 1, lastSlot]);
+          pos = tok[lastSlot].length;
+        } else {
+          pos--;
+        }
+      } else {
+        pos--;
+      }
+    } else if (path.length > 0) {
+      const [pIdx, curSlot] = path.pop();
+      const parentSeq = getSeqAt(root, path);
+      const parentNode = parentSeq[pIdx];
+      const slots = slotsOf(parentNode);
+      const sIdx = slots.indexOf(curSlot);
+      if (sIdx > 0) {
+        const prevSlot = slots[sIdx - 1];
+        path.push([pIdx, prevSlot]);
+        pos = parentNode[prevSlot].length;
+      } else {
+        pos = pIdx;
+      }
+    }
+  }
+  return { root, path, pos };
+}
+
+function grabTermBackward(s, endPos) {
+  if (endPos <= 0) return endPos;
+  let a = endPos;
+  // Trailing unit attaches to preceding term
+  if (typeof s[a - 1] === "string" && SCALES[s[a - 1]] !== undefined) {
+    a--;
+    if (a <= 0) return endPos;
+  }
+  const prev = s[a - 1];
+  if (prev === ")") {
+    let depth = 0;
+    let i = a - 1;
+    while (i >= 0) {
+      if (s[i] === ")") depth++;
+      else if (s[i] === "(") {
+        depth--;
+        if (depth === 0) return i;
+      }
+      i--;
+    }
+    return a - 1;
+  }
+  if (isCompound(prev) || prev === "x" || prev === "π" || prev === "e") {
+    return a - 1;
+  }
+  if (typeof prev === "string" && /^[0-9.]$/.test(prev)) {
+    while (a > 0 && typeof s[a - 1] === "string" && /^[0-9.]$/.test(s[a - 1])) {
+      a--;
+    }
+    return a;
+  }
+  return endPos;
+}
+
+function applyBackspace(stateObj) {
+  let { root, path, pos } = stateObj;
+  path = path.slice();
+  const s = getSeqAt(root, path);
+
+  if (pos > 0) {
+    const prev = s[pos - 1];
+    if (isCompound(prev)) {
+      const slots = slotsOf(prev);
+      for (let i = slots.length - 1; i >= 0; i--) {
+        const slotName = slots[i];
+        if (prev[slotName].length > 0) {
+          path.push([pos - 1, slotName]);
+          return { root, path, pos: prev[slotName].length, changed: false };
+        }
+      }
+    }
+    s.splice(pos - 1, 1);
+    return { root, path, pos: pos - 1, changed: true };
+  }
+
+  // pos === 0
+  if (path.length === 0) {
+    return { root, path, pos: 0, changed: false };
+  }
+  const [pIdx, curSlot] = path.pop();
+  const parent = getSeqAt(root, path);
+  const node = parent[pIdx];
+
+  if (node.t === "frac" && curSlot === "d") {
+    if (node.d.length === 0) {
+      const kept = node.n;
+      parent.splice(pIdx, 1, ...kept);
+      return { root, path, pos: pIdx + kept.length, changed: true };
+    }
+    path.push([pIdx, "n"]);
+    return { root, path, pos: node.n.length, changed: false };
+  }
+  if (node.t === "pow" && curSlot === "e") {
+    if (node.e.length === 0) {
+      const kept = node.b;
+      parent.splice(pIdx, 1, ...kept);
+      return { root, path, pos: pIdx + kept.length, changed: true };
+    }
+    path.push([pIdx, "b"]);
+    return { root, path, pos: node.b.length, changed: false };
+  }
+  if (node.t === "frac" && curSlot === "n") {
+    const kept = node.n.concat(node.d);
+    parent.splice(pIdx, 1, ...kept);
+    return { root, path, pos: pIdx, changed: true };
+  }
+  if (node.t === "pow" && curSlot === "b") {
+    const kept = node.b.concat(node.e);
+    parent.splice(pIdx, 1, ...kept);
+    return { root, path, pos: pIdx, changed: true };
+  }
+  if (node.t === "sqrt") {
+    const kept = node.b;
+    parent.splice(pIdx, 1, ...kept);
+    return { root, path, pos: pIdx, changed: true };
+  }
+  if (node.t === "fn") {
+    const kept = node.a;
+    parent.splice(pIdx, 1, ...kept);
+    return { root, path, pos: pIdx, changed: true };
+  }
+  return { root, path, pos: pIdx, changed: false };
+}
+/* __ENGINE_END__ */
+
+// UI state
+const DEFAULT_ROOT = ["1", "0", "+", "(", "2", "0", "//", "3", "0", ")"];
+let root = cloneSeq(DEFAULT_ROOT);
+let path = [];
+let pos = root.length;
+let unit = "kΩ";
+let angleMode = "DEG";
+let history = [];
+let ans = null; // { value: number (kΩ base or scalar), unit: string }
+let undoStack = [];
+let redoStack = [];
+let activeTab = "res";
+let lastSavedJSON = "";
+let saveTimer = null;
+let toastTimer = null;
+let lastCopyText = "";
+
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem("resistor-v3");
+    const saved = raw ? JSON.parse(raw) : null;
+    if (saved && typeof saved === "object") {
+      if (Array.isArray(saved.root)) {
+        const clean = sanitizeSeq(saved.root);
+        if (clean.length > 0 || saved.root.length === 0) root = clean;
+      }
+      if (VALID_UNITS.includes(saved.unit)) unit = saved.unit;
+      if (saved.angleMode === "DEG" || saved.angleMode === "RAD") angleMode = saved.angleMode;
+      if (Array.isArray(saved.history)) {
+        history = saved.history
+          .filter(h => h && Array.isArray(h.root) && typeof h.ansText === "string")
+          .slice(0, 30)
+          .map(h => ({
+            root: sanitizeSeq(h.root),
+            expr: typeof h.expr === "string" ? h.expr : plainText(sanitizeSeq(h.root)),
+            ansText: h.ansText,
+            unit: VALID_UNITS.includes(h.unit) ? h.unit : "kΩ",
+            angleMode: h.angleMode === "RAD" ? "RAD" : "DEG"
+          }));
+      }
+      if (saved.ans && typeof saved.ans === "object" && Number.isFinite(saved.ans.value)) {
+        ans = { value: saved.ans.value, unit: typeof saved.ans.unit === "string" ? saved.ans.unit : "kΩ" };
+      }
+    }
+  } catch (e) {}
+  pos = root.length;
+  lastSavedJSON = serializePersistent();
+}
+
+function serializePersistent() {
+  return JSON.stringify({ root, unit, angleMode, history, ans });
+}
+
+function flushSave(force) {
+  const payload = serializePersistent();
+  if (!force && payload === lastSavedJSON) return;
+  lastSavedJSON = payload;
+  try { localStorage.setItem("resistor-v3", payload); } catch (e) {}
+}
+
+function scheduleSave() {
+  const payload = serializePersistent();
+  if (payload === lastSavedJSON) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => flushSave(false), 600);
+}
+
+window.addEventListener("pagehide", () => flushSave(false));
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") flushSave(false);
+});
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1300);
+}
+
+function pushUndo() {
+  undoStack.push(JSON.stringify({ root, path, pos }));
+  if (undoStack.length > 100) undoStack.shift();
+  redoStack.length = 0;
+}
+
+function samePath(a, b) {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i][0] !== b[i][0] || a[i][1] !== b[i][1]) return false;
+  }
+  return true;
+}
+
+function canInsertDecimal(s, insertPos) {
+  let i = insertPos - 1;
+  while (i >= 0 && typeof s[i] === "string" && /^[0-9.]$/.test(s[i])) {
+    if (s[i] === ".") return false;
+    i--;
+  }
+  i = insertPos;
+  while (i < s.length && typeof s[i] === "string" && /^[0-9.]$/.test(s[i])) {
+    if (s[i] === ".") return false;
+    i++;
+  }
+  return true;
+}
+
+function insertTokens(tokens) {
+  const s = getSeqAt(root, path);
+  if (tokens.length === 1 && tokens[0] === ".") {
+    if (!canInsertDecimal(s, pos)) {
+      showToast("同一數字只能有一個小數點");
+      return;
+    }
+  }
+  if (tokens.length === 1 && tokens[0] === "=") {
+    if (path.length > 0) {
+      if (root.includes("=")) {
+        showToast("一次只能有一個等號");
+        return;
+      }
+      pushUndo();
+      path = [];
+      pos = root.length;
+      root.push("=");
+      pos = root.length;
+      render();
+      return;
+    }
+    if (root.includes("=")) {
+      showToast("一次只能有一個等號");
+      return;
+    }
+  }
+  pushUndo();
+  s.splice(pos, 0, ...tokens);
+  pos += tokens.length;
+  render();
+}
+
+function insertUnit(u) {
+  const s = getSeqAt(root, path);
+  if (pos === 0) {
+    showToast("請先輸入數字再選單位");
+    return;
+  }
+  const prev = s[pos - 1];
+  if (typeof prev === "string" && SCALES[prev] !== undefined) {
+    if (prev === u) return;
+    pushUndo();
+    s[pos - 1] = u;
+    render();
+    return;
+  }
+  if (typeof prev === "string" && (BINARY_OPS.has(prev) || prev === "(")) {
+    showToast("單位須接在數值後面");
+    return;
+  }
+  pushUndo();
+  s.splice(pos, 0, u);
+  pos++;
+  render();
+}
+
+function insertFraction() {
+  pushUndo();
+  const s = getSeqAt(root, path);
+  const start = grabTermBackward(s, pos);
+  const numer = s.slice(start, pos);
+  s.splice(start, pos - start, { t: "frac", n: numer, d: [] });
+  path.push([start, numer.length ? "d" : "n"]);
+  pos = 0;
+  render();
+}
+
+function insertPower(forceBaseE) {
+  pushUndo();
+  const s = getSeqAt(root, path);
+  if (forceBaseE) {
+    s.splice(pos, 0, { t: "pow", b: ["e"], e: [] });
+    path.push([pos, "e"]);
+    pos = 0;
+  } else {
+    const start = grabTermBackward(s, pos);
+    const base = s.slice(start, pos);
+    s.splice(start, pos - start, { t: "pow", b: base, e: [] });
+    path.push([start, base.length ? "e" : "b"]);
+    pos = 0;
+  }
+  render();
+}
+
+function insertSqrt() {
+  pushUndo();
+  const s = getSeqAt(root, path);
+  s.splice(pos, 0, { t: "sqrt", b: [] });
+  path.push([pos, "b"]);
+  pos = 0;
+  render();
+}
+
+function insertFn(name) {
+  pushUndo();
+  const s = getSeqAt(root, path);
+  s.splice(pos, 0, { t: "fn", f: name, a: [] });
+  path.push([pos, "a"]);
+  pos = 0;
+  render();
+}
+
+function doMove(dir) {
+  const next = moveCursor({ root, path, pos }, dir);
+  path = next.path;
+  pos = next.pos;
+  render();
+}
+
+function doBack() {
+  const prevState = JSON.stringify({ root, path, pos });
+  const res = applyBackspace({ root, path, pos });
+  if (res.changed) {
+    undoStack.push(prevState);
+    if (undoStack.length > 100) undoStack.shift();
+    redoStack.length = 0;
+  }
+  root = res.root;
+  path = res.path;
+  pos = res.pos;
+  render();
+}
+
+function doUndo() {
+  if (!undoStack.length) return;
+  redoStack.push(JSON.stringify({ root, path, pos }));
+  const saved = JSON.parse(undoStack.pop());
+  root = saved.root;
+  path = saved.path;
+  pos = saved.pos;
+  render();
+}
+
+function doRedo() {
+  if (!redoStack.length) return;
+  undoStack.push(JSON.stringify({ root, path, pos }));
+  const saved = JSON.parse(redoStack.pop());
+  root = saved.root;
+  path = saved.path;
+  pos = saved.pos;
+  render();
+}
+
+function insertAns() {
+  if (!ans || !Number.isFinite(ans.value)) {
+    showToast("尚無可用答案");
+    return;
+  }
+  let v = ans.value;
+  let attachUnit = null;
+  if (ans.unit !== "純數值" && unit !== "純數值") {
+    if (unit === "Auto") {
+      const picked = autoPickUnit(ans.value);
+      v = ans.value / SCALES[picked];
+      attachUnit = picked;
+    } else {
+      v = ans.value / SCALES[unit];
+    }
+  }
+  const str = fmtNum(v);
+  if (str === "—") return;
+  const tokens = [];
+  if (str.includes("e")) {
+    const [m, eStr] = str.split("e");
+    for (const ch of m) tokens.push(ch);
+    tokens.push("×");
+    tokens.push({ t: "pow", b: ["1", "0"], e: Array.from(eStr.replace("+", "")) });
+  } else {
+    for (const ch of str) tokens.push(ch);
+  }
+  if (attachUnit) tokens.push(attachUnit);
+  insertTokens(tokens);
+}
+
+function saveToHistory(answerText, numericAns) {
+  if (!root.length || !answerText || answerText === "—") return;
+  const expr = plainText(root);
+  if (history.length && history[0].expr === expr && history[0].ansText === answerText && history[0].unit === unit && history[0].angleMode === angleMode) {
+    showToast("已存於歷史紀錄");
+    return;
+  }
+  history.unshift({
+    root: cloneSeq(root),
+    expr: expr,
+    ansText: answerText,
+    unit: unit,
+    angleMode: angleMode
+  });
+  if (history.length > 30) history.pop();
+  if (numericAns !== null) ans = { value: numericAns, unit: unit };
+  scheduleSave();
+  showToast("已存入歷史");
+}
+
+function makeCaret() {
+  const c = document.createElement("span");
+  c.className = "caret";
+  return c;
+}
+
+function buildSeqDOM(s, curPath, depth, isSlot) {
+  const wrap = document.createElement("span");
+  const isActive = samePath(curPath, path);
+  const depthCls = depth >= 2 ? " depth-2" : (depth === 1 ? " depth-1" : "");
+  wrap.className = (isSlot ? "slot" : "seq") + depthCls + (isSlot && s.length === 0 ? " empty" : "") + (isSlot && isActive ? " active-slot" : "");
+
+  if (isSlot) {
+    wrap.addEventListener("pointerdown", e => {
+      if (e.target === wrap) {
+        e.preventDefault();
+        e.stopPropagation();
+        path = curPath.slice();
+        pos = s.length;
+        render();
+      }
+    });
+  }
+
+  for (let i = 0; i <= s.length; i++) {
+    if (isActive && i === pos) {
+      wrap.append(makeCaret());
+    }
+    if (i === s.length) break;
+
+    const tok = s[i];
+    if (isCompound(tok)) {
+      let el;
+      if (tok.t === "frac") {
+        el = document.createElement("span");
+        el.className = "frac";
+        const bar = document.createElement("span");
+        bar.className = "frac-bar";
+        el.append(
+          buildSeqDOM(tok.n, [...curPath, [i, "n"]], depth + 1, true),
+          bar,
+          buildSeqDOM(tok.d, [...curPath, [i, "d"]], depth + 1, true)
+        );
+      } else if (tok.t === "pow") {
+        el = document.createElement("span");
+        el.className = "pow";
+        const bWrap = document.createElement("span");
+        bWrap.className = "pow-base";
+        bWrap.append(buildSeqDOM(tok.b, [...curPath, [i, "b"]], depth, true));
+        const eWrap = document.createElement("span");
+        eWrap.className = "pow-exp";
+        eWrap.append(buildSeqDOM(tok.e, [...curPath, [i, "e"]], depth + 1, true));
+        el.append(bWrap, eWrap);
+      } else if (tok.t === "sqrt") {
+        el = document.createElement("span");
+        el.className = "sqrt";
+        const rad = document.createElement("span");
+        rad.className = "sqrt-rad";
+        rad.textContent = "√";
+        const body = document.createElement("span");
+        body.className = "sqrt-body";
+        body.append(buildSeqDOM(tok.b, [...curPath, [i, "b"]], depth + 1, true));
+        el.append(rad, body);
+      } else if (tok.t === "fn") {
+        el = document.createElement("span");
+        el.className = "fn";
+        const nm = document.createElement("span");
+        nm.className = "fn-name";
+        nm.textContent = tok.f === "abs" ? "" : tok.f;
+        const lp = document.createElement("span");
+        lp.className = "fn-par";
+        lp.textContent = tok.f === "abs" ? "|" : "(";
+        const rp = document.createElement("span");
+        rp.className = "fn-par";
+        rp.textContent = tok.f === "abs" ? "|" : ")";
+        el.append(nm, lp, buildSeqDOM(tok.a, [...curPath, [i, "a"]], depth, true), rp);
+      }
+      wrap.append(el);
+    } else {
+      const sp = document.createElement("span");
+      let cls = "tok ";
+      if (/^[0-9.]$/.test(tok)) cls += "tok-num";
+      else if (tok === "=") cls += "tok-eq";
+      else if (tok === "(" || tok === ")") cls += "tok-par";
+      else if (tok === "x") cls += "tok-var";
+      else if (tok === "π" || tok === "e") cls += "tok-const";
+      else if (SCALES[tok] !== undefined) cls += "tok-unit";
+      else cls += "tok-op";
+      sp.className = cls;
+      sp.textContent = tok === "-" ? "−" : tok;
+      sp.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const rect = sp.getBoundingClientRect();
+        path = curPath.slice();
+        pos = e.clientX < rect.left + rect.width * 0.5 ? i : i + 1;
+        render();
+      });
+      wrap.append(sp);
+    }
+  }
+
+  return wrap;
+}
+
+let lastEvalResult = { text: "—", numeric: null };
+
+function render() {
+  const editor = document.getElementById("editor");
+  const total = countTokens(root);
+  const fz = total > 42 ? 18 : (total > 28 ? 20 : (total > 18 ? 24 : 28));
+  editor.style.fontSize = fz + "px";
+
+  const tree = buildSeqDOM(root, [], 0, false);
+  editor.replaceChildren(tree);
+
+  document.getElementById("unit-sel").value = unit;
+  document.getElementById("angle-btn").textContent = angleMode;
+
+  const ansEl = document.getElementById("answer");
+  const subEl = document.getElementById("substatus");
+  ansEl.className = "";
+  subEl.className = "";
+
+  if (root.length === 0) {
+    ansEl.textContent = "0";
+    ansEl.className = "is-err";
+    subEl.textContent = "輸入算式，或輸入 = 解方程式 (如 10//x=6)";
+    lastEvalResult = { text: "", numeric: null };
+    lastCopyText = "";
+  } else {
+    try {
+      const res = evaluateRoot(root, angleMode);
+      if (res.mode === "value") {
+        const f = formatWithUnit(res.value, unit);
+        ansEl.textContent = f.text;
+        lastCopyText = f.text;
+        ans = { value: res.value, unit: unit };
+        lastEvalResult = { text: f.text, numeric: res.value };
+
+        const hints = [];
+        if (unit === "kΩ") {
+          const autoU = autoPickUnit(res.value);
+          if (autoU !== "kΩ" && res.value !== 0) {
+            hints.push("= " + fmtNum(res.value / SCALES[autoU]) + " " + autoU);
+          }
+        }
+        const frac = toFraction(f.num);
+        if (frac) hints.push("分數 ≈ " + frac);
+        subEl.textContent = hints.length ? hints.join("　·　") + "　(點擊答案複製)" : "點擊答案複製";
+      } else if (res.kind === "identity") {
+        ansEl.textContent = "無限多解（恆等式）";
+        ansEl.className = "is-eq";
+        subEl.textContent = "等式兩邊對所有定義域內的 x 皆成立";
+        subEl.className = "is-ok";
+        lastCopyText = "無限多解";
+        lastEvalResult = { text: "無限多解", numeric: null };
+      } else if (res.kind === "none") {
+        ansEl.textContent = "無實數解";
+        ansEl.className = "is-err";
+        subEl.textContent = "找不到滿足等式的實數 x";
+        subEl.className = "is-err";
+        lastCopyText = "無實數解";
+        lastEvalResult = { text: "無實數解", numeric: null };
+      } else if (res.kind === "check") {
+        const lf = formatWithUnit(res.lhs, unit);
+        const rf = formatWithUnit(res.rhs, unit);
+        ansEl.textContent = res.equal ? "成立 (=)" : "不成立 (≠)";
+        ansEl.className = "is-eq";
+        subEl.textContent = "左：" + lf.text + "　右：" + rf.text;
+        subEl.className = res.equal ? "is-ok" : "is-err";
+        lastCopyText = ansEl.textContent + " " + subEl.textContent;
+        lastEvalResult = { text: ansEl.textContent, numeric: null };
+      } else if (res.kind === "roots") {
+        const formatted = res.roots.map(r => formatWithUnit(r, unit));
+        if (formatted.length === 1) {
+          ansEl.textContent = "x = " + formatted[0].text;
+          ans = { value: res.roots[0], unit: unit };
+          lastCopyText = ansEl.textContent;
+          lastEvalResult = { text: ansEl.textContent, numeric: res.roots[0] };
+          const hints = [];
+          if (unit === "kΩ") {
+            const autoU = autoPickUnit(res.roots[0]);
+            if (autoU !== "kΩ" && res.roots[0] !== 0) hints.push("= " + fmtNum(res.roots[0] / SCALES[autoU]) + " " + autoU);
+          }
+          const frac = toFraction(formatted[0].num);
+          if (frac) hints.push("分數 ≈ " + frac);
+          subEl.textContent = hints.length ? hints.join("　·　") + "　(點擊複製)" : "方程式解 · 點擊複製";
+          subEl.className = "is-ok";
+        } else {
+          ansEl.textContent = "x = " + formatted.map(f => f.text).join(" , ");
+          ansEl.className = "is-eq";
+          ans = { value: res.roots[0], unit: unit };
+          lastCopyText = ansEl.textContent;
+          lastEvalResult = { text: ansEl.textContent, numeric: res.roots[0] };
+          subEl.textContent = res.periodic ? ("顯示主要解（共週期多解，" + angleMode + "）") : ("共 " + formatted.length + " 組解 · 點擊複製");
+          subEl.className = "is-ok";
+        }
+      }
+    } catch (e) {
+      ansEl.textContent = "—";
+      ansEl.className = "is-err";
+      subEl.textContent = e.message;
+      subEl.className = "is-err";
+      lastCopyText = "";
+      lastEvalResult = { text: "", numeric: null };
+    }
+  }
+
+  const caret = editor.querySelector(".caret");
+  if (caret) {
+    caret.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+  scheduleSave();
+}
+
+function bindPress(el, fn) {
+  el.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    el.classList.add("pressed");
+    setTimeout(() => el.classList.remove("pressed"), 90);
+    fn();
+  });
+}
+
+function makeKey(labelHTML, cls, fn) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "key" + (cls ? " " + cls : "");
+  b.innerHTML = labelHTML;
+  bindPress(b, fn);
+  return b;
+}
+
+const TAB_DEFS = [
+  {
+    id: "res",
+    label: "電阻",
+    keys: UNIT_LIST.map(u => ({ label: u, fn: () => insertUnit(u) }))
+  },
+  {
+    id: "fn",
+    label: "函數",
+    keys: [
+      { label: "sin", fn: () => insertFn("sin") },
+      { label: "cos", fn: () => insertFn("cos") },
+      { label: "tan", fn: () => insertFn("tan") },
+      { label: "ln", fn: () => insertFn("ln") },
+      { label: "e<sup>x</sup>", fn: () => insertPower(true) }
+    ]
+  },
+  {
+    id: "more",
+    label: "更多",
+    keys: [
+      { label: "π", fn: () => insertTokens(["π"]) },
+      { label: "e", fn: () => insertTokens(["e"]) },
+      { label: "log", fn: () => insertFn("log") },
+      { label: "asin", fn: () => insertFn("asin") },
+      { label: "acos", fn: () => insertFn("acos") },
+      { label: "atan", fn: () => insertFn("atan") },
+      { label: "|x|", fn: () => insertFn("abs") }
+    ]
+  }
+];
+
+function renderTabs() {
+  const bar = document.getElementById("tab-bar");
+  const box = document.getElementById("tab-keys");
+  bar.replaceChildren();
+  box.replaceChildren();
+  for (const t of TAB_DEFS) {
+    const tb = document.createElement("button");
+    tb.type = "button";
+    tb.className = "tab-btn" + (activeTab === t.id ? " active" : "");
+    tb.textContent = t.label;
+    bindPress(tb, () => {
+      activeTab = t.id;
+      renderTabs();
+    });
+    bar.append(tb);
+  }
+  const cur = TAB_DEFS.find(t => t.id === activeTab) || TAB_DEFS[0];
+  for (const k of cur.keys) {
+    box.append(makeKey(k.label, "", k.fn));
+  }
+}
+
+function renderHistory() {
+  const list = document.getElementById("hist-list");
+  list.replaceChildren();
+  if (!history.length) {
+    const empty = document.createElement("div");
+    empty.className = "hist-empty";
+    empty.textContent = "尚無紀錄（按 = 或「存紀錄」加入）";
+    list.append(empty);
+    return;
+  }
+  history.forEach((item, idx) => {
+    const row = document.createElement("div");
+    row.className = "hist-item";
+    const main = document.createElement("div");
+    main.className = "hist-main";
+    const expr = document.createElement("div");
+    expr.className = "hist-expr";
+    expr.textContent = item.expr + "  [" + item.unit + " · " + item.angleMode + "]";
+    const ansDiv = document.createElement("div");
+    ansDiv.className = "hist-ans";
+    ansDiv.textContent = item.ansText;
+    main.append(expr, ansDiv);
+    main.addEventListener("click", () => {
+      pushUndo();
+      root = cloneSeq(item.root);
+      path = [];
+      pos = root.length;
+      unit = item.unit;
+      angleMode = item.angleMode;
+      document.getElementById("hist-overlay").classList.remove("open");
+      render();
+    });
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "hist-del";
+    del.textContent = "×";
+    del.addEventListener("click", e => {
+      e.stopPropagation();
+      history.splice(idx, 1);
+      scheduleSave();
+      renderHistory();
+    });
+    row.append(main, del);
+    list.append(row);
+  });
+}
+
+function buildStaticUI() {
+  // Editor blank area tap moves cursor to end
+  document.getElementById("editor-wrap").addEventListener("pointerdown", e => {
+    if (e.target.id === "editor-wrap" || e.target.id === "editor" || e.target.className === "seq") {
+      e.preventDefault();
+      path = [];
+      pos = root.length;
+      render();
+    }
+  });
+
+  // Top bar controls
+  bindPress(document.getElementById("angle-btn"), () => {
+    angleMode = angleMode === "DEG" ? "RAD" : "DEG";
+    render();
+  });
+  document.getElementById("unit-sel").addEventListener("change", e => {
+    unit = e.target.value;
+    render();
+  });
+  bindPress(document.getElementById("hist-btn"), () => {
+    renderHistory();
+    document.getElementById("hist-overlay").classList.add("open");
+  });
+  bindPress(document.getElementById("hist-close"), () => {
+    document.getElementById("hist-overlay").classList.remove("open");
+  });
+  bindPress(document.getElementById("hist-clear"), () => {
+    history = [];
+    scheduleSave();
+    renderHistory();
+  });
+  document.getElementById("hist-overlay").addEventListener("click", e => {
+    if (e.target.id === "hist-overlay") {
+      e.target.classList.remove("open");
+    }
+  });
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(ok ? ("已複製：" + text) : text);
+    } catch (e) {
+      showToast(text);
+    }
+  }
+
+  // Tap answer to copy
+  document.getElementById("answer-wrap").addEventListener("click", () => {
+    if (!lastCopyText) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastCopyText).then(
+        () => showToast("已複製：" + lastCopyText),
+        () => fallbackCopy(lastCopyText)
+      );
+    } else {
+      fallbackCopy(lastCopyText);
+    }
+  });
+
+  // Tool row (6)
+  const toolRow = document.getElementById("tool-row");
+  [
+    ["←", () => doMove(-1)],
+    ["→", () => doMove(1)],
+    ["復原", doUndo],
+    ["重做", doRedo],
+    ["Ans", insertAns],
+    ["存紀錄", () => saveToHistory(lastEvalResult.text, lastEvalResult.numeric)]
+  ].forEach(([lbl, fn]) => toolRow.append(makeKey(lbl, "", fn)));
+
+  // Tabs
+  renderTabs();
+
+  // Always-visible math row (5)
+  const mathRow = document.getElementById("math-row");
+  mathRow.append(
+    makeKey('<span class="mini-frac"><span>a</span><span>b</span></span>', "", insertFraction),
+    makeKey("<i>x</i><sup>y</sup>", "", () => insertPower(false)),
+    makeKey("√", "", insertSqrt),
+    makeKey('<span class="italic-var">x</span>', "", () => insertTokens(["x"])),
+    makeKey("//", "", () => insertTokens(["//"]))
+  );
+
+  // Symmetric 4x5 numpad (20)
+  const pad = document.getElementById("numpad");
+  const layout = [
+    ["AC", "danger", () => {
+      pushUndo();
+      root = [];
+      path = [];
+      pos = 0;
+      render();
+    }],
+    ["(", "op", () => insertTokens(["("])],
+    [")", "op", () => insertTokens([")"])],
+    ["⌫", "danger", doBack],
+    ["7", "", () => insertTokens(["7"])],
+    ["8", "", () => insertTokens(["8"])],
+    ["9", "", () => insertTokens(["9"])],
+    ["÷", "op", () => insertTokens(["÷"])],
+    ["4", "", () => insertTokens(["4"])],
+    ["5", "", () => insertTokens(["5"])],
+    ["6", "", () => insertTokens(["6"])],
+    ["×", "op", () => insertTokens(["×"])],
+    ["1", "", () => insertTokens(["1"])],
+    ["2", "", () => insertTokens(["2"])],
+    ["3", "", () => insertTokens(["3"])],
+    ["−", "op", () => insertTokens(["-"])],
+    ["0", "", () => insertTokens(["0"])],
+    [".", "", () => insertTokens(["."])],
+    ["=", "accent", () => {
+      if (root.includes("=")) {
+        saveToHistory(lastEvalResult.text, lastEvalResult.numeric);
+      } else {
+        insertTokens(["="]);
+      }
+    }],
+    ["+", "op", () => insertTokens(["+"])]
+  ];
+  for (const [lbl, cls, fn] of layout) {
+    pad.append(makeKey(lbl, cls, fn));
+  }
+}
+
+function bindKeyboard() {
+  document.addEventListener("keydown", e => {
+    const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+    if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
+    const mod = e.metaKey || e.ctrlKey;
+    const k = e.key;
+    if (mod) {
+      if (k.toLowerCase() === "z") {
+        e.preventDefault();
+        if (e.shiftKey) doRedo();
+        else doUndo();
+      } else if (k.toLowerCase() === "y" && e.ctrlKey) {
+        e.preventDefault();
+        doRedo();
+      }
+      return;
+    }
+    if (e.altKey) return;
+    if (k === "Escape") {
+      document.getElementById("hist-overlay").classList.remove("open");
+      return;
+    }
+    if (document.getElementById("hist-overlay").classList.contains("open")) return;
+    if (/^[0-9.]$/.test(k)) { e.preventDefault(); insertTokens([k]); }
+    else if (k === "+" || k === "-" || k === "(" || k === ")") { e.preventDefault(); insertTokens([k]); }
+    else if (k === "*") { e.preventDefault(); insertTokens(["×"]); }
+    else if (k === "/") { e.preventDefault(); insertFraction(); }
+    else if (k === "x" || k === "X") { e.preventDefault(); insertTokens(["x"]); }
+    else if (k === "=") {
+      e.preventDefault();
+      if (root.includes("=")) saveToHistory(lastEvalResult.text, lastEvalResult.numeric);
+      else insertTokens(["="]);
+    } else if (k === "Enter") {
+      e.preventDefault();
+      saveToHistory(lastEvalResult.text, lastEvalResult.numeric);
+    } else if (k === "Backspace") { e.preventDefault(); doBack(); }
+    else if (k === "ArrowLeft") { e.preventDefault(); doMove(-1); }
+    else if (k === "ArrowRight") { e.preventDefault(); doMove(1); }
+    else if (k === "^") { e.preventDefault(); insertPower(false); }
+  });
+}
+
+loadSaved();
+buildStaticUI();
+bindKeyboard();
+render();
+</script>
+</body>
+</html>
